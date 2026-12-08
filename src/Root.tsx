@@ -15,10 +15,29 @@ import {
 	UnclaimedStory,
 } from './foia/Unclaimed';
 import {NO_COMMIT_DURATION, NoCommitShort} from './foia/NoCommit';
+import {B467_BODY_DURATION, BodyB467} from './b467/BodyB467';
 
 export const Root: React.FC = () => {
 	return (
 		<>
+			<Composition
+				id="B467BodyLegenda"
+				component={BodyB467}
+				durationInFrames={B467_BODY_DURATION}
+				width={1080}
+				height={1920}
+				fps={30}
+				defaultProps={{legenda: true}}
+			/>
+			<Composition
+				id="B467BodySemLegenda"
+				component={BodyB467}
+				durationInFrames={B467_BODY_DURATION}
+				width={1080}
+				height={1920}
+				fps={30}
+				defaultProps={{legenda: false}}
+			/>
 			<Composition
 				id="NoCommitShort"
 				component={NoCommitShort}
