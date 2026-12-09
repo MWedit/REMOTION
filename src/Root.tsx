@@ -17,6 +17,7 @@ import {
 import {NO_COMMIT_DURATION, NoCommitShort} from './foia/NoCommit';
 import {B467_BODY_DURATION, BodyB467} from './b467/BodyB467';
 import {HookB467, hookFrames} from './b467/HookB467';
+import {T1_DURATION, TrechoT1} from './troca/TrechoT1';
 
 export const Root: React.FC = () => {
 	return (
@@ -201,6 +202,18 @@ export const Root: React.FC = () => {
 					subtitle: 'Videos, built in React',
 				}}
 			/>
+			{[true, false].map((leg) => (
+				<Composition
+					key={`t1${leg}`}
+					id={`TrocaT1${leg ? 'Legenda' : 'SemLegenda'}`}
+					component={TrechoT1}
+					durationInFrames={T1_DURATION}
+					fps={30}
+					width={1080}
+					height={1920}
+					defaultProps={{legenda: leg}}
+				/>
+			))}
 		</>
 	);
 };
