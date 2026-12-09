@@ -12,7 +12,7 @@ import {
 	useVideoConfig,
 } from 'remotion';
 import {IMPACT, SANS} from '../foia/theme';
-import {WORDS} from './captions';
+import {Word, WORDS} from './captions';
 
 const FPS = 30;
 const f = (s: number) => Math.round(s * FPS);
@@ -124,7 +124,10 @@ const EndCard: React.FC = () => {
 
 // Legenda palavra a palavra: mostra o grupo de até 4 palavras da frase atual
 // e destaca a palavra falada.
-const Captions: React.FC = () => {
+export const Captions: React.FC<{words: Word[]; cardAt?: number}> = ({
+	words: WORDS,
+	cardAt = Infinity,
+}) => {
 	const frame = useCurrentFrame();
 	const t = frame / FPS;
 	let idx = WORDS.findIndex((w) => t >= w.s && t < w.e);
@@ -142,7 +145,7 @@ const Captions: React.FC = () => {
 	const pos = lineWords.findIndex(({i}) => i === idx);
 	const groupStart = Math.floor(pos / 4) * 4;
 	const group = lineWords.slice(groupStart, groupStart + 4);
-	const onCard = t >= CARD_AT;
+	const onCard = t >= cardAt;
 	return (
 		<AbsoluteFill
 			style={{
@@ -191,7 +194,7 @@ export const BodyB467: React.FC<{legenda: boolean}> = ({legenda}) => {
 				<EndCard />
 			</Sequence>
 			<Audio src={staticFile('b467/body_cta.mp3')} />
-			{legenda ? <Captions /> : null}
+			{legenda ? <Captions words={WORDS} cardAt={CARD_AT} /> : null}
 		</AbsoluteFill>
 	);
 };

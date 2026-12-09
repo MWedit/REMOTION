@@ -16,10 +16,65 @@ import {
 } from './foia/Unclaimed';
 import {NO_COMMIT_DURATION, NoCommitShort} from './foia/NoCommit';
 import {B467_BODY_DURATION, BodyB467} from './b467/BodyB467';
+import {HookB467, hookFrames} from './b467/HookB467';
 
 export const Root: React.FC = () => {
 	return (
 		<>
+			<Composition
+				id="B467H1395Legenda"
+				component={HookB467}
+				durationInFrames={hookFrames('H1395')}
+				width={1080}
+				height={1920}
+				fps={30}
+				defaultProps={{id: 'H1395' as const, legenda: true}}
+			/>
+			<Composition
+				id="B467H1395SemLegenda"
+				component={HookB467}
+				durationInFrames={hookFrames('H1395')}
+				width={1080}
+				height={1920}
+				fps={30}
+				defaultProps={{id: 'H1395' as const, legenda: false}}
+			/>
+			<Composition
+				id="B467H1396Legenda"
+				component={HookB467}
+				durationInFrames={hookFrames('H1396')}
+				width={1080}
+				height={1920}
+				fps={30}
+				defaultProps={{id: 'H1396' as const, legenda: true}}
+			/>
+			<Composition
+				id="B467H1396SemLegenda"
+				component={HookB467}
+				durationInFrames={hookFrames('H1396')}
+				width={1080}
+				height={1920}
+				fps={30}
+				defaultProps={{id: 'H1396' as const, legenda: false}}
+			/>
+			<Composition
+				id="B467H1397Legenda"
+				component={HookB467}
+				durationInFrames={hookFrames('H1397')}
+				width={1080}
+				height={1920}
+				fps={30}
+				defaultProps={{id: 'H1397' as const, legenda: true}}
+			/>
+			<Composition
+				id="B467H1397SemLegenda"
+				component={HookB467}
+				durationInFrames={hookFrames('H1397')}
+				width={1080}
+				height={1920}
+				fps={30}
+				defaultProps={{id: 'H1397' as const, legenda: false}}
+			/>
 			<Composition
 				id="B467BodyLegenda"
 				component={BodyB467}
