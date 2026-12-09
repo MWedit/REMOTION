@@ -20,6 +20,8 @@ import {HookB467, hookFrames} from './b467/HookB467';
 import {T1_DURATION, TrechoT1} from './troca/TrechoT1';
 import {T2_DURATION, TrechoT2} from './troca/TrechoT2';
 import {T3_DURATION, TrechoT3} from './troca/TrechoT3';
+import {T4_DURATION, TrechoT4} from './troca/TrechoT4';
+import {T5_DURATION, TrechoT5} from './troca/TrechoT5';
 
 export const Root: React.FC = () => {
 	return (
@@ -232,6 +234,24 @@ export const Root: React.FC = () => {
 				id="TrocaT3Legenda"
 				component={TrechoT3}
 				durationInFrames={T3_DURATION}
+				fps={30}
+				width={1080}
+				height={1920}
+				defaultProps={{legenda: true}}
+			/>
+			<Composition
+				id="TrocaT4Legenda"
+				component={TrechoT4}
+				durationInFrames={T4_DURATION}
+				fps={30}
+				width={1080}
+				height={1920}
+				defaultProps={{legenda: true}}
+			/>
+			<Composition
+				id="TrocaT5Legenda"
+				component={TrechoT5}
+				durationInFrames={T5_DURATION}
 				fps={30}
 				width={1080}
 				height={1920}
