@@ -145,7 +145,8 @@ export const BigCount: React.FC<{
 	label: string;
 	countDur?: number;
 	top?: number;
-}> = ({at, end, from, to, label, countDur = 0.5, top = 250}) => {
+	prefix?: string;
+}> = ({at, end, from, to, label, countDur = 0.5, top = 250, prefix = ''}) => {
 	const frame = useCurrentFrame();
 	const s = f(at);
 	const st = useInOut(s, f(end), 4, 5);
@@ -181,6 +182,7 @@ export const BigCount: React.FC<{
 					filter: `${st.filter} drop-shadow(0 4px 10px rgba(0,0,0,0.5))`,
 				}}
 			>
+				{prefix}
 				{n}
 			</div>
 			<div

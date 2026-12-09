@@ -19,6 +19,7 @@ import {B467_BODY_DURATION, BodyB467} from './b467/BodyB467';
 import {HookB467, hookFrames} from './b467/HookB467';
 import {T1_DURATION, TrechoT1} from './troca/TrechoT1';
 import {T2_DURATION, TrechoT2} from './troca/TrechoT2';
+import {T3_DURATION, TrechoT3} from './troca/TrechoT3';
 
 export const Root: React.FC = () => {
 	return (
@@ -227,6 +228,15 @@ export const Root: React.FC = () => {
 					defaultProps={{legenda: leg}}
 				/>
 			))}
+			<Composition
+				id="TrocaT3Legenda"
+				component={TrechoT3}
+				durationInFrames={T3_DURATION}
+				fps={30}
+				width={1080}
+				height={1920}
+				defaultProps={{legenda: true}}
+			/>
 		</>
 	);
 };
