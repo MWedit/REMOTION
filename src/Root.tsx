@@ -22,6 +22,7 @@ import {T2_DURATION, TrechoT2} from './troca/TrechoT2';
 import {T3_DURATION, TrechoT3} from './troca/TrechoT3';
 import {T4_DURATION, TrechoT4} from './troca/TrechoT4';
 import {T5_DURATION, TrechoT5} from './troca/TrechoT5';
+import {L1209_DURATION, Legenda1209} from './troca/Legenda1209';
 
 export const Root: React.FC = () => {
 	return (
@@ -256,6 +257,14 @@ export const Root: React.FC = () => {
 				width={1080}
 				height={1920}
 				defaultProps={{legenda: true}}
+			/>
+			<Composition
+				id="Legenda1209"
+				component={Legenda1209}
+				durationInFrames={L1209_DURATION}
+				fps={30}
+				width={1080}
+				height={1920}
 			/>
 		</>
 	);
