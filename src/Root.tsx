@@ -23,7 +23,7 @@ import {T3_DURATION, TrechoT3} from './troca/TrechoT3';
 import {T4_DURATION, TrechoT4} from './troca/TrechoT4';
 import {T5_DURATION, TrechoT5} from './troca/TrechoT5';
 import {L1209_DURATION, Legenda1209} from './troca/Legenda1209';
-import {H1205_DURATION, H193_DURATION, HV_FPS, HookH1205, HookH193} from './vilao/HookVilao';
+import {H1205_DURATION, H193_DURATION, HV_FPS, HookH1205, HookH193, H193V2_DURATION, HookH193v2} from './vilao/HookVilao';
 
 export const Root: React.FC = () => {
 	return (
@@ -269,6 +269,7 @@ export const Root: React.FC = () => {
 			/>
 			<Composition id="HookH1205" component={HookH1205} durationInFrames={H1205_DURATION} fps={HV_FPS} width={720} height={1280} />
 			<Composition id="HookH193" component={HookH193} durationInFrames={H193_DURATION} fps={HV_FPS} width={720} height={1280} />
+			<Composition id="HookH193v2" component={HookH193v2} durationInFrames={H193V2_DURATION} fps={HV_FPS} width={1080} height={1920} />
 		</>
 	);
 };

@@ -179,3 +179,52 @@ export const HookH193: React.FC = () => {
 		</AbsoluteFill>
 	);
 };
+
+// ---------- H193 v2: new mature voice + more stable take, hook only (1080x1920 @ 24) ----------
+export const H193V2_DURATION = s(8.1);
+
+export const HookH193v2: React.FC = () => {
+	const frame = useCurrentFrame();
+	const {fps} = useVideoConfig();
+	const k = pop(frame, fps, s(2.4)); // "aos 52"
+	const out = interpolate(frame, [s(4.0), s(4.3)], [1, 0], {
+		extrapolateLeft: 'clamp',
+		extrapolateRight: 'clamp',
+	});
+	return (
+		<AbsoluteFill style={{background: '#000'}}>
+			<OffthreadVideo
+				src={staticFile('vilao/homem52_v2.mp4')}
+				muted
+				style={{width: '100%', height: '100%', objectFit: 'cover'}}
+			/>
+			{frame >= s(2.4) && out > 0 ? (
+				<div
+					style={{
+						position: 'absolute',
+						top: 960,
+						left: 0,
+						right: 0,
+						display: 'flex',
+						justifyContent: 'center',
+						opacity: out,
+					}}
+				>
+					<div
+						style={{
+							transform: `scale(${k}) rotate(-4deg)`,
+							padding: '9px 50px 18px',
+							borderRadius: 32,
+							background: 'rgba(25,10,4,0.78)',
+							border: '6px solid #EDC16B',
+							boxShadow: '0 14px 44px rgba(0,0,0,0.6)',
+						}}
+					>
+						<GoldText size={176}>AOS 52</GoldText>
+					</div>
+				</div>
+			) : null}
+			<Audio src={staticFile('vilao/voz_h193_v2.wav')} />
+		</AbsoluteFill>
+	);
+};
