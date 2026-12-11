@@ -1,4 +1,5 @@
 import {Composition} from 'remotion';
+import {MitosH147, MitosH148, MitosH149, MT_FPS, H147_LEN, H148_LEN, H149_LEN, mitosDuration} from './mitos/Mitos';
 import {HelloWorld} from './HelloWorld';
 import {PersonasReel} from './personas/PersonasReel';
 import {PersonasGlobe} from './personas/PersonasGlobe';
@@ -271,6 +272,9 @@ export const Root: React.FC = () => {
 			<Composition id="HookH193" component={HookH193} durationInFrames={H193_DURATION} fps={HV_FPS} width={720} height={1280} />
 			<Composition id="HookH193v2" component={HookH193v2} durationInFrames={H193V2_DURATION} fps={HV_FPS} width={1080} height={1920} />
 			<Composition id="HookH193v3" component={HookH193v3} durationInFrames={H193V3_DURATION} fps={HV_FPS} width={1080} height={1920} />
+			<Composition id="MitosH147" component={MitosH147} durationInFrames={mitosDuration(H147_LEN)} fps={MT_FPS} width={1080} height={1920} />
+			<Composition id="MitosH148" component={MitosH148} durationInFrames={mitosDuration(H148_LEN)} fps={MT_FPS} width={1080} height={1920} />
+			<Composition id="MitosH149" component={MitosH149} durationInFrames={mitosDuration(H149_LEN)} fps={MT_FPS} width={1080} height={1920} />
 		</>
 	);
 };
