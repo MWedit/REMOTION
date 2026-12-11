@@ -1,6 +1,7 @@
 import {Composition} from 'remotion';
 import {MitosH147, MitosH148, MitosH149, MT_FPS, H147_LEN, H148_LEN, H149_LEN, mitosDuration} from './mitos/Mitos';
 import {LourdesH153, LourdesH154, LourdesH155, LD_FPS, H153_LEN, H154_LEN, H155_LEN, lourdesDuration} from './lourdes/Lourdes';
+import {H301B189_5, H301_FPS, h301Duration} from './h301/H301';
 import {HelloWorld} from './HelloWorld';
 import {PersonasReel} from './personas/PersonasReel';
 import {PersonasGlobe} from './personas/PersonasGlobe';
@@ -279,6 +280,7 @@ export const Root: React.FC = () => {
 			<Composition id="LourdesH153" component={LourdesH153} durationInFrames={lourdesDuration(H153_LEN)} fps={LD_FPS} width={1080} height={1920} />
 			<Composition id="LourdesH154" component={LourdesH154} durationInFrames={lourdesDuration(H154_LEN)} fps={LD_FPS} width={1080} height={1920} />
 			<Composition id="LourdesH155" component={LourdesH155} durationInFrames={lourdesDuration(H155_LEN)} fps={LD_FPS} width={1080} height={1920} />
+			<Composition id="H301B189-5" component={H301B189_5} durationInFrames={h301Duration} fps={H301_FPS} width={1080} height={1920} />
 		</>
 	);
 };
