@@ -22,7 +22,7 @@ const sec = (s: number) => Math.round(s * H301_FPS);
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 const RED = '#FF2A2A';
 const OUTLINE = '0 0 3px #000, 0 5px 16px rgba(0,0,0,0.8)';
-const CAP_TOP = 1225;
+const CAP_TOP = 1288;
 
 // ---------- captions: white caps, black outline, red keyword ----------
 type Chunk = {words: W[]; start: number; end: number};
@@ -127,11 +127,15 @@ const Cartela: React.FC<{at: number; end: number; parts: [string, boolean][]; to
 					textShadow: OUTLINE,
 				}}
 			>
-				{parts.map(([s, red], i) => (
-					<span key={i} style={{color: red ? RED : '#fff'}}>
-						{s}
-					</span>
-				))}
+				{parts.map(([s, red], i) =>
+					s === '\n' ? (
+						<br key={i} />
+					) : (
+						<span key={i} style={{color: red ? RED : '#fff'}}>
+							{s}
+						</span>
+					),
+				)}
 			</div>
 		</div>
 	);
@@ -150,7 +154,7 @@ const Vid: React.FC<{
 	const avail = len - off - 0.08;
 	const rate = dur > avail ? avail / dur : 1;
 	const z = interpolate(frame, [0, sec(dur)], zoom, clamp);
-	const flash = interpolate(frame, [0, 3], [0.35, 0], clamp);
+	const flash = interpolate(frame, [0, 3], [0.2, 0], clamp);
 	return (
 		<AbsoluteFill style={{overflow: 'hidden'}}>
 			<OffthreadVideo
@@ -166,38 +170,38 @@ const Vid: React.FC<{
 };
 
 // hides the burnt-in subtitles of the original b-roll
-const SubMask: React.FC<{top?: number}> = ({top = 1255}) => (
+const SubMask: React.FC<{top?: number; tint?: string; h?: number}> = ({top = 1232, tint = 'rgba(0,0,0,0.6)', h = 172}) => (
 	<div
 		style={{
 			position: 'absolute',
 			top,
 			left: 0,
 			right: 0,
-			height: 115,
-			backdropFilter: 'blur(26px)',
-			WebkitBackdropFilter: 'blur(26px)',
-			background: 'rgba(0,0,0,0.35)',
+			height: h,
+			backdropFilter: 'blur(48px)',
+			WebkitBackdropFilter: 'blur(48px)',
+			background: tint,
 			maskImage: 'linear-gradient(180deg, transparent 0%, #000 25%, #000 75%, transparent 100%)',
 			WebkitMaskImage: 'linear-gradient(180deg, transparent 0%, #000 25%, #000 75%, transparent 100%)',
 		}}
 	/>
 );
 
-type BShot = {src: string; len: number; from: number; to: number; off?: number; zoom?: [number, number]; origin?: string; mask?: number};
+type BShot = {src: string; len: number; from: number; to: number; off?: number; zoom?: [number, number]; origin?: string; mask?: number; tint?: string};
 const B = (src: string, len: number, from: number, to: number, extra: Partial<BShot> = {}): BShot => ({src, len, from, to, ...extra});
 
 // body timeline (seconds in body audio)
 const SHOTS: BShot[] = [
 	B('h301/farm.mp4', 1.68, 8.9, 10.9),
 	B('h301/head.mp4', 2.2, 10.9, 12.9),
-	B('h301/pill.mp4', 3.0, 19.2, 21.9),
-	B('h301/q40.mp4', 2.0, 25.6, 28.6),
-	B('h301/tank.mp4', 1.0, 28.6, 29.7),
-	B('h301/hose.mp4', 2.4, 29.7, 32.1),
+	B('h301/pill.mp4', 2.62, 19.2, 21.9, {tint: 'rgba(230,230,230,0.92)'}),
+	B('h301/q40.mp4', 0.98, 25.6, 27.4, {zoom: [1.0, 1.12]}),
+	B('h301/tank.mp4', 1.26, 28.1, 29.7),
+	B('h301/hose.mp4', 1.8, 29.7, 32.1),
 	B('h301/pack.mp4', 4.0, 38.9, 40.4, {zoom: [1.35, 1.45], origin: '50% 92%', mask: 1085, off: 0.1}),
-	B('h301/stairs.mp4', 3.0, 40.4, 44.0),
+	B('h301/stairs.mp4', 2.93, 40.4, 44.0),
 	B('h301/pack.mp4', 4.0, 52.7, 57.9, {zoom: [1.0, 1.08], off: 0.1}),
-	B('h301/quiz.mp4', 6.4, 59.6, 66.6, {zoom: [1.0, 1.06], off: 0.05}),
+	B('h301/quiz.mp4', 6.08, 59.6, 66.6, {zoom: [1.0, 1.06]}),
 ];
 
 // avatar body (full screen) with punch-ins
@@ -206,7 +210,7 @@ const Avatar: React.FC = () => {
 	const t = frame / H301_FPS;
 	// subtle alternating punch-ins every cut; strong zoom on the box at "olha a caixa aqui"
 	const box = interpolate(t, [50.3, 50.9, 52.6, 52.7], [0, 1, 1, 0], clamp);
-	const cuts = [0, 5.9, 12.9, 21.9, 32.1, 44.0, 47.4, 57.9, 66.6, 70.1, 72.9, 77.8];
+	const cuts = [0, 5.9, 12.9, 21.9, 27.4, 32.1, 44.0, 47.4, 57.9, 66.6, 70.1, 72.9, 77.8];
 	let idx = 0;
 	cuts.forEach((c, i) => {
 		if (t >= c) idx = i;
@@ -428,8 +432,8 @@ const Hook: React.FC = () => {
 			{/* green screen: muted packshot behind, avatar cut out in the bottom half */}
 			<Sequence durationInFrames={sec(GS_END)}>
 				<AbsoluteFill>
-					<Vid src="h301/pack.mp4" len={4.0} dur={GS_END} zoom={[1.05, 1.16]} origin="50% 45%" />
-					<SubMask top={1305} />
+					<Vid src="h301/pack.mp4" len={4.0} dur={GS_END} zoom={[1.22, 1.3]} origin="50% 20%" />
+					<SubMask top={1500} h={190} />
 					<AbsoluteFill style={{background: 'linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(0,0,0,0.45) 100%)'}} />
 					<div style={{position: 'absolute', left: 40, width: 1000, height: 1778, top: 700, overflow: 'hidden'}}>
 						<OffthreadVideo
@@ -441,7 +445,7 @@ const Hook: React.FC = () => {
 					</div>
 				</AbsoluteFill>
 			</Sequence>
-			<Captions words={WHOOK} top={GS_END > t ? 760 : CAP_TOP} />
+			<Captions words={WHOOK} top={GS_END > t ? 190 : CAP_TOP} />
 		</AbsoluteFill>
 	);
 };
@@ -458,7 +462,7 @@ const Body: React.FC = () => {
 			{SHOTS.map((s, i) => (
 				<Sequence key={i} from={sec(s.from)} durationInFrames={sec(s.to) - sec(s.from)}>
 					<Vid src={s.src} len={s.len} dur={s.to - s.from} off={s.off} zoom={s.zoom} origin={s.origin} />
-					<SubMask top={s.mask} />
+					<SubMask top={s.mask} tint={s.tint} />
 				</Sequence>
 			))}
 			<Sequence from={sec(34.5)} durationInFrames={sec(38.9) - sec(34.5)}>
@@ -468,10 +472,10 @@ const Body: React.FC = () => {
 				<MapShot />
 			</Sequence>
 			{/* nota 3: cartela */}
-			<Cartela at={2.8} end={5.9} parts={[['R$ 19,90', false], [' · ', false], ['MAIS NADA', true]]} size={78} />
+			<Cartela at={2.8} end={5.9} parts={[['R$ 19,90', false], ['\n', false], ['MAIS NADA', true]]} size={118} top={260} />
 			{/* nota 5 */}
 			<Cartela at={38.95} end={40.4} parts={[['2 CÁPSULAS', false], [' · ', false], ['10 DIAS', true]]} size={76} top={300} />
-			<Button at={70.1} />
+			{t < 75.1 || t >= 77.8 ? <Button at={70.1} /> : null}
 			{inSplit ? null : <Captions words={WBODY} />}
 			{inSplit ? <Captions words={WBODY} top={1500} /> : null}
 		</AbsoluteFill>
