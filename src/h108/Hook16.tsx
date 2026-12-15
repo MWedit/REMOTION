@@ -98,23 +98,23 @@ const Farpas: React.FC<{from: number; to: number}> = ({from, to}) => {
 
 const Take: React.FC = () => <OffthreadVideo src={staticFile('h108/take16.mp4')} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} />;
 
-export const H108Hook16: React.FC = () => (
+export const H108Hook16: React.FC<{captions?: boolean}> = ({captions = true}) => (
 	<AbsoluteFill style={{background: '#000'}}>
 		<Take />
 		<Farpas from={2.64} to={5.62} />
-		<Caps chunks={C108} />
+		{captions && <Caps chunks={C108} />}
 		<Audio src={staticFile('h108/a108.m4a')} />
 	</AbsoluteFill>
 );
 
 const CLOSE_AT = 5.9;
-export const H109Hook16: React.FC = () => (
+export const H109Hook16: React.FC<{captions?: boolean}> = ({captions = true}) => (
 	<AbsoluteFill style={{background: '#000'}}>
 		<Take />
 		<Sequence from={Math.round(CLOSE_AT * FPS)}>
 			<OffthreadVideo src={staticFile('h108/close16.mp4')} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} />
 		</Sequence>
-		<Caps chunks={C109} />
+		{captions && <Caps chunks={C109} />}
 		<Audio src={staticFile('h108/a109.m4a')} />
 	</AbsoluteFill>
 );
