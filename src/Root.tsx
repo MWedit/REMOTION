@@ -1,6 +1,7 @@
 import {H123Hook, H123_FPS, H123_HOOK_FRAMES} from './h108/H123';
 import {H108Hook, H109Hook, HF_FPS, H108_HOOK_FRAMES, H109_HOOK_FRAMES} from './h108/HookFix';
 import {H108Hook16, H109Hook16} from './h108/Hook16';
+import {LowerThird} from './h108/LowerThird';
 import {Composition} from 'remotion';
 import {MitosH147, MitosH148, MitosH149, MT_FPS, H147_LEN, H148_LEN, H149_LEN, mitosDuration} from './mitos/Mitos';
 import {DonaSapatoH156, DonaSapatoH157, DonaSapatoH158, DS_FPS, H156_LEN, H157_LEN, H158_LEN, dsDuration} from './h156/DonaSapato';
@@ -294,6 +295,7 @@ export const Root: React.FC = () => {
 			<Composition id="H109-HookFix" component={H109Hook} durationInFrames={H109_HOOK_FRAMES} fps={HF_FPS} width={1080} height={1920} />
 			<Composition id="H108-Hook16x9" component={H108Hook16} durationInFrames={H108_HOOK_FRAMES} fps={HF_FPS} width={1920} height={1080} />
 			<Composition id="H109-Hook16x9" component={H109Hook16} durationInFrames={H109_HOOK_FRAMES} fps={HF_FPS} width={1920} height={1080} />
+			<Composition id="LowerThird-Jornal" component={LowerThird} durationInFrames={180} fps={30} width={1920} height={1080} defaultProps={{name: "DR. ALBERTO DE NOBREGA", role: "UROLOGISTA · HOSPITAL DAS CLÍNICAS"}} />
 			<Composition id="H123-Hook" component={H123Hook} durationInFrames={H123_HOOK_FRAMES} fps={H123_FPS} width={720} height={1280} />
 			<Composition id="H301B189-5" component={H301B189_5} durationInFrames={h301Duration} fps={H301_FPS} width={1080} height={1920} />
 		</>
