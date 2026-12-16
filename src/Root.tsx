@@ -3,6 +3,7 @@ import {H108Hook, H109Hook, HF_FPS, H108_HOOK_FRAMES, H109_HOOK_FRAMES} from './
 import {H108Hook16, H109Hook16} from './h108/Hook16';
 import {LowerThird} from './h108/LowerThird';
 import {Composition} from 'remotion';
+import {E11H198, E11H199, E11H200, E11_FPS, e11Duration} from './e11/E11';
 import {MitosH147, MitosH148, MitosH149, MT_FPS, H147_LEN, H148_LEN, H149_LEN, mitosDuration} from './mitos/Mitos';
 import {DonaSapatoH156, DonaSapatoH157, DonaSapatoH158, DS_FPS, H156_LEN, H157_LEN, H158_LEN, dsDuration} from './h156/DonaSapato';
 import {LourdesH153, LourdesH154, LourdesH155, LD_FPS, H153_LEN, H154_LEN, H155_LEN, lourdesDuration} from './lourdes/Lourdes';
@@ -285,6 +286,9 @@ export const Root: React.FC = () => {
 			<Composition id="LourdesH153" component={LourdesH153} durationInFrames={lourdesDuration(H153_LEN)} fps={LD_FPS} width={1080} height={1920} />
 			<Composition id="LourdesH154" component={LourdesH154} durationInFrames={lourdesDuration(H154_LEN)} fps={LD_FPS} width={1080} height={1920} />
 			<Composition id="LourdesH155" component={LourdesH155} durationInFrames={lourdesDuration(H155_LEN)} fps={LD_FPS} width={1080} height={1920} />
+			<Composition id="E11-H198-COM-LEGENDA" component={E11H198} durationInFrames={e11Duration('h198')} fps={E11_FPS} width={1080} height={1920} />
+			<Composition id="E11-H199-COM-LEGENDA" component={E11H199} durationInFrames={e11Duration('h199')} fps={E11_FPS} width={1080} height={1920} />
+			<Composition id="E11-H200-COM-LEGENDA" component={E11H200} durationInFrames={e11Duration('h200')} fps={E11_FPS} width={1080} height={1920} />
 			<Composition id="H156-DonaSapato-COM-LEGENDA" component={DonaSapatoH156} durationInFrames={dsDuration(H156_LEN)} fps={DS_FPS} width={1080} height={1920} defaultProps={{captions: true}} />
 			<Composition id="H156-DonaSapato-SEM-LEGENDA" component={DonaSapatoH156} durationInFrames={dsDuration(H156_LEN)} fps={DS_FPS} width={1080} height={1920} defaultProps={{captions: false}} />
 			<Composition id="H157-DonaSapato-COM-LEGENDA" component={DonaSapatoH157} durationInFrames={dsDuration(H157_LEN)} fps={DS_FPS} width={1080} height={1920} defaultProps={{captions: true}} />
