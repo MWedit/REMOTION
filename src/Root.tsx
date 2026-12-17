@@ -34,6 +34,7 @@ import {T4_DURATION, TrechoT4} from './troca/TrechoT4';
 import {T5_DURATION, TrechoT5} from './troca/TrechoT5';
 import {L1209_DURATION, Legenda1209} from './troca/Legenda1209';
 import {H1205_DURATION, H193_DURATION, HV_FPS, HookH1205, HookH193, H193V2_DURATION, HookH193v2, H193V3_DURATION, HookH193v3} from './vilao/HookVilao';
+import {H36, H36_FPS, h36Duration} from './h36/H36';
 
 export const Root: React.FC = () => {
 	return (
@@ -306,6 +307,7 @@ export const Root: React.FC = () => {
 			<Composition id="LowerThird-Jornal" component={LowerThird} durationInFrames={180} fps={30} width={1920} height={1080} defaultProps={{name: "DR. ALBERTO DE NOBREGA", role: "UROLOGISTA · HOSPITAL DAS CLÍNICAS"}} />
 			<Composition id="H123-Hook" component={H123Hook} durationInFrames={H123_HOOK_FRAMES} fps={H123_FPS} width={720} height={1280} />
 			<Composition id="H301B189-5" component={H301B189_5} durationInFrames={h301Duration} fps={H301_FPS} width={1080} height={1920} />
+			<Composition id="H36-TORNEIRA" component={H36} durationInFrames={h36Duration} fps={H36_FPS} width={1080} height={1920} />
 		</>
 	);
 };
