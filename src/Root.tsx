@@ -36,7 +36,6 @@ import {L1209_DURATION, Legenda1209} from './troca/Legenda1209';
 import {H1205_DURATION, H193_DURATION, HV_FPS, HookH1205, HookH193, H193V2_DURATION, HookH193v2, H193V3_DURATION, HookH193v3} from './vilao/HookVilao';
 import {H36, H36_FPS, h36Duration} from './h36/H36';
 import {B8V1Com, B8V1Sem, B8_FPS, b8Duration} from './b8v/B8V1';
-import {B8V2Com, B8V2Sem, b8v2Duration} from './b8v/B8V2';
 
 export const Root: React.FC = () => {
 	return (
@@ -312,8 +311,6 @@ export const Root: React.FC = () => {
 			<Composition id="H36-TORNEIRA" component={H36} durationInFrames={h36Duration} fps={H36_FPS} width={1080} height={1920} />
 			<Composition id="H108B8-V1-COM-LEGENDA" component={B8V1Com} durationInFrames={b8Duration} fps={B8_FPS} width={1080} height={1920} />
 			<Composition id="H108B8-V1-SEM-LEGENDA" component={B8V1Sem} durationInFrames={b8Duration} fps={B8_FPS} width={1080} height={1920} />
-			<Composition id="H108B8-V2-COM-LEGENDA" component={B8V2Com} durationInFrames={b8v2Duration} fps={B8_FPS} width={1080} height={1920} />
-			<Composition id="H108B8-V2-SEM-LEGENDA" component={B8V2Sem} durationInFrames={b8v2Duration} fps={B8_FPS} width={1080} height={1920} />
 		</>
 	);
 };
