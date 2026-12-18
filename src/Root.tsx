@@ -37,6 +37,8 @@ import {H1205_DURATION, H193_DURATION, HV_FPS, HookH1205, HookH193, H193V2_DURAT
 import {H36, H36_FPS, h36Duration} from './h36/H36';
 import {B8V1Com, B8V1Sem, B8_FPS, b8Duration} from './b8v/B8V1';
 import {B8V3, b8v3Duration} from './b8v/B8V3';
+import {B8V4, b8v4Duration} from './b8v/B8V4';
+import {B8V5, b8v5Duration} from './b8v/B8V5';
 
 export const Root: React.FC = () => {
 	return (
@@ -313,6 +315,8 @@ export const Root: React.FC = () => {
 			<Composition id="H108B8-V1-COM-LEGENDA" component={B8V1Com} durationInFrames={b8Duration} fps={B8_FPS} width={1080} height={1920} />
 			<Composition id="H108B8-V1-SEM-LEGENDA" component={B8V1Sem} durationInFrames={b8Duration} fps={B8_FPS} width={1080} height={1920} />
 			<Composition id="H108B8-V3-COM-LEGENDA" component={B8V3} durationInFrames={b8v3Duration} fps={B8_FPS} width={1080} height={1920} />
+			<Composition id="H108B8-V4-COM-LEGENDA" component={B8V4} durationInFrames={b8v4Duration} fps={B8_FPS} width={1080} height={1920} />
+			<Composition id="H108B8-V5-COM-LEGENDA" component={B8V5} durationInFrames={b8v5Duration} fps={B8_FPS} width={1080} height={1920} />
 		</>
 	);
 };

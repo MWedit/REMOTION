@@ -153,7 +153,7 @@ const Captions: React.FC = () => {
 const BROWN = '#3a1f14';
 const RUST = '#a4522c';
 
-const Card: React.FC<{timer?: boolean}> = ({timer}) => {
+export const Card: React.FC<{timer?: boolean}> = ({timer}) => {
 	const f = useCurrentFrame();
 	const t = f / B8_FPS;
 	const inP = timer ? 1 : spring({frame: f, fps: B8_FPS, config: {damping: 200}, durationInFrames: 14});
