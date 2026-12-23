@@ -12,7 +12,7 @@ new FontFace('CeraMont', `url(${staticFile('fonts/montserrat-var.ttf')})`, {weig
 });
 
 // real tube footage/photo: set to true once public/cera/tube/* exists
-export const TUBE_READY = false;
+export const TUBE_READY = true;
 
 type HookId = 'H146' | 'H147' | 'H148';
 
@@ -70,18 +70,42 @@ const PageScroll: React.FC<{len: number}> = ({len}) => {
 	);
 };
 
-const Packshot: React.FC<{len: number}> = () => {
+// real product photo (public/cera/tube/tube.png) on a warm blurred table
+const TubeHero: React.FC<{len: number; tag?: boolean; size?: number; dy?: number}> = ({len, tag, size = 0.6, dy = 0}) => {
+	const f = useCurrentFrame();
+	const t = f / CERA_FPS;
+	const p = spring({frame: f, fps: CERA_FPS, config: {damping: 16}});
+	const z = interpolate(t, [0, len], [1, 1.08]);
+	const rot = interpolate(t, [0, len], [-7, -3]);
+	const sweep = interpolate(t, [0.3, 1.3], [-60, 160], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+	const ring = interpolate(t, [1.5, 2.1], [0, 1], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+	return (
+		<AbsoluteFill style={{overflow: 'hidden'}}>
+			<Img src={staticFile('cera/tube/bg.jpg')} style={{width: '100%', height: '100%', objectFit: 'cover', transform: `scale(${1.1 * z})`}} />
+			<AbsoluteFill style={{background: 'radial-gradient(ellipse 60% 45% at 50% 48%, rgba(255,210,140,0.35), rgba(0,0,0,0) 70%)'}} />
+			<AbsoluteFill style={{alignItems: 'center', justifyContent: 'center', transform: `translateY(${dy + (1 - p) * 120}px) scale(${z * size})`}}>
+				<div style={{position: 'relative', width: 470, height: 1167, transform: `rotate(${rot}deg)`, filter: 'drop-shadow(0 40px 40px rgba(0,0,0,0.55))'}}>
+					<Img src={staticFile('cera/tube/tube.png')} style={{width: '100%', height: '100%'}} />
+					<div style={{position: 'absolute', inset: 0, WebkitMaskImage: `url(${staticFile('cera/tube/tube.png')})`, WebkitMaskSize: '100% 100%', background: `linear-gradient(105deg, rgba(255,255,255,0) ${sweep - 15}%, rgba(255,255,255,0.45) ${sweep}%, rgba(255,255,255,0) ${sweep + 15}%)`}} />
+					{tag ? <div style={{position: 'absolute', left: 178, top: 815, width: 170, height: 110, border: '8px solid #ffd21f', borderRadius: '50%', opacity: ring, transform: `scale(${0.6 + 0.4 * ring})`}} /> : null}
+				</div>
+			</AbsoluteFill>
+		</AbsoluteFill>
+	);
+};
+
+const Packshot: React.FC<{len: number}> = ({len}) => {
 	const f = useCurrentFrame();
 	const p = spring({frame: f - 4, fps: CERA_FPS, config: {damping: 14}});
 	const bob = Math.sin(f / 6) * 14;
 	return (
 		<AbsoluteFill>
-			{TUBE_READY ? <Img src={staticFile('cera/tube/packshot.jpg')} style={{width: '100%', height: '100%', objectFit: 'cover'}} /> : <TubePlaceholder label="packshot" />}
-			<div style={{position: 'absolute', left: 0, right: 0, top: 230, display: 'flex', flexDirection: 'column', alignItems: 'center', transform: `scale(${0.7 + 0.3 * p})`, opacity: p}}>
+			<TubeHero len={len} />
+			<div style={{position: 'absolute', left: 0, right: 0, top: 150, display: 'flex', flexDirection: 'column', alignItems: 'center', transform: `scale(${0.7 + 0.3 * p})`, opacity: p}}>
 				<div style={{background: '#ffd21f', color: '#111', fontFamily: 'CeraMont', fontWeight: 900, fontSize: 92, padding: '10px 40px', borderRadius: 18, boxShadow: '0 10px 30px rgba(0,0,0,0.45)'}}>AMOSTRA GRÁTIS</div>
 				<div style={{marginTop: 18, background: '#fff', color: '#111', fontFamily: 'CeraMont', fontWeight: 900, fontSize: 70, padding: '8px 34px', borderRadius: 16, boxShadow: '0 10px 30px rgba(0,0,0,0.45)'}}>SÓ O FRETE</div>
 			</div>
-			<svg style={{position: 'absolute', left: 440, top: 1560 + bob}} width={200} height={260} viewBox="0 0 200 260">
+			<svg style={{position: 'absolute', left: 440, top: 1600 + bob}} width={200} height={260} viewBox="0 0 200 260">
 				<path d="M100 10 L100 190 M40 140 L100 210 L160 140" stroke="#ffd21f" strokeWidth={26} fill="none" strokeLinecap="round" strokeLinejoin="round" style={{filter: 'drop-shadow(0 6px 8px rgba(0,0,0,0.6))'}} />
 			</svg>
 		</AbsoluteFill>
@@ -122,12 +146,12 @@ const TransitionIn: React.FC<{tr: Tr; children: React.ReactNode}> = ({tr, childr
 const hookShots = (h: HookId): Shot[] => {
 	if (h === 'H146') return [{at: 0, tr: 'cut', el: V('cera/c/w01.mp4', 0.0)}];
 	if (h === 'H147') return [{at: 0, tr: 'cut', el: V('cera/c/w02.mp4', 0.0)}];
-	return [{at: 0, tr: 'cut', el: TUBE_READY ? V('cera/tube/hand.mp4', 0) : () => <TubePlaceholder label="tubo na mão · 10 g" />}];
+	return [{at: 0, tr: 'cut', el: (len) => <TubeHero len={len} tag />}];
 };
 
 // body shots in body-audio time — one take per idea, joined by soft transitions
 const BODY_SHOTS: Shot[] = [
-	{at: 0.2, tr: 'dissolve', el: TUBE_READY ? V('cera/tube/portion.mp4', 0) : () => <TubePlaceholder label="feijão saindo do tubo + feijão real" />},
+	{at: 0.2, tr: 'dissolve', el: TUBE_READY ? V('cera/tube/portion.mp4', 2.6, 0.9) : () => <TubePlaceholder label="feijão saindo do tubo + feijão real" />},
 	{at: 2.8, tr: 'zoom', el: V('cera/c/w06.mp4', 0.4)},
 	{at: 5.15, tr: 'dissolve', el: V('cera/tt/t1.mp4', 0, 0.8), grade: TT_GRADE},
 	{at: 7.55, tr: 'leak', el: V('cera/tt/t2a.mp4', 0), grade: TT_GRADE},
