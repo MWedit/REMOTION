@@ -39,6 +39,7 @@ import {B8V1Com, B8V1Sem, B8_FPS, b8Duration} from './b8v/B8V1';
 import {B8V3, b8v3Duration} from './b8v/B8V3';
 import {B8V4, b8v4Duration} from './b8v/B8V4';
 import {B8V5, b8v5Duration} from './b8v/B8V5';
+import {AD11H206, AD11H207, AD11H208, AD11_FPS, ad11Duration} from './ad11/AD11';
 import {CeraH146, CeraH147, CeraH148, CERA_FPS, ceraDuration} from './cera/Cera';
 
 export const Root: React.FC = () => {
@@ -320,6 +321,9 @@ export const Root: React.FC = () => {
 			<Composition id="H108B8-V5-COM-LEGENDA" component={B8V5} durationInFrames={b8v5Duration} fps={B8_FPS} width={1080} height={1920} />
 			<Composition id="CERA-H146" component={CeraH146} durationInFrames={ceraDuration('H146')} fps={CERA_FPS} width={1080} height={1920} />
 			<Composition id="CERA-H147" component={CeraH147} durationInFrames={ceraDuration('H147')} fps={CERA_FPS} width={1080} height={1920} />
+			<Composition id="AD11-H206" component={AD11H206} durationInFrames={ad11Duration('H206')} fps={AD11_FPS} width={1080} height={1920} />
+			<Composition id="AD11-H207" component={AD11H207} durationInFrames={ad11Duration('H207')} fps={AD11_FPS} width={1080} height={1920} />
+			<Composition id="AD11-H208" component={AD11H208} durationInFrames={ad11Duration('H208')} fps={AD11_FPS} width={1080} height={1920} />
 			<Composition id="CERA-H148" component={CeraH148} durationInFrames={ceraDuration('H148')} fps={CERA_FPS} width={1080} height={1920} />
 		</>
 	);
