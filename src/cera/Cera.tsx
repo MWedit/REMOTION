@@ -88,34 +88,76 @@ const Packshot: React.FC<{len: number}> = () => {
 	);
 };
 
-type Shot = {at: number; len?: number; el: (len: number) => React.ReactNode};
+type Tr = 'cut' | 'dissolve' | 'zoom' | 'leak';
+type Shot = {at: number; tr: Tr; el: (len: number) => React.ReactNode; grade?: string};
 const V = (src: string, from: number, rate = 1) => (len: number) => <Clip src={src} from={from} len={len} rate={rate} />;
+const TT_GRADE = 'sepia(0.28) saturate(1.1) contrast(1.06) brightness(0.98)';
 
-const hookShots = (h: HookId): Shot[] => {
-	if (h === 'H146') return [{at: 0, el: V('cera/c/w01.mp4', 0.4)}, {at: 4.0, el: V('cera/c/w07.mp4', 0.3)}];
-	if (h === 'H147') return [{at: 0, el: V('cera/c/w02.mp4', 0.3)}];
-	return [{at: 0, el: TUBE_READY ? V('cera/tube/hand.mp4', 0) : () => <TubePlaceholder label="tubo na mão · 10 g" />}];
+const TR_LEN: Record<Tr, number> = {cut: 0, dissolve: 10, zoom: 8, leak: 12};
+
+// incoming shot drawn on top of the outgoing one during the overlap
+const TransitionIn: React.FC<{tr: Tr; children: React.ReactNode}> = ({tr, children}) => {
+	const f = useCurrentFrame();
+	const T = TR_LEN[tr];
+	if (T === 0 || f >= T) return <AbsoluteFill>{children}</AbsoluteFill>;
+	const p = f / T;
+	const e = p * p * (3 - 2 * p);
+	if (tr === 'zoom') {
+		return (
+			<AbsoluteFill style={{opacity: Math.min(1, p * 1.6), transform: `scale(${1.22 - 0.22 * e})`, filter: `blur(${(1 - e) * 14}px)`}}>{children}</AbsoluteFill>
+		);
+	}
+	if (tr === 'leak') {
+		const glow = Math.sin(p * Math.PI);
+		return (
+			<AbsoluteFill>
+				<AbsoluteFill style={{opacity: e}}>{children}</AbsoluteFill>
+				<AbsoluteFill style={{background: 'radial-gradient(ellipse 90% 70% at 70% 30%, rgba(255,190,90,0.95), rgba(255,120,40,0.5) 45%, rgba(0,0,0,0) 75%)', mixBlendMode: 'screen', opacity: glow}} />
+			</AbsoluteFill>
+		);
+	}
+	return <AbsoluteFill style={{opacity: e, transform: `scale(${1.04 - 0.04 * e})`}}>{children}</AbsoluteFill>;
 };
 
-// body shots in body-audio time
+const hookShots = (h: HookId): Shot[] => {
+	if (h === 'H146') return [{at: 0, tr: 'cut', el: V('cera/c/w01.mp4', 0.0)}];
+	if (h === 'H147') return [{at: 0, tr: 'cut', el: V('cera/c/w02.mp4', 0.0)}];
+	return [{at: 0, tr: 'cut', el: TUBE_READY ? V('cera/tube/hand.mp4', 0) : () => <TubePlaceholder label="tubo na mão · 10 g" />}];
+};
+
+// body shots in body-audio time — one take per idea, joined by soft transitions
 const BODY_SHOTS: Shot[] = [
-	{at: 0.2, el: TUBE_READY ? V('cera/tube/portion.mp4', 0) : () => <TubePlaceholder label="feijão saindo do tubo + feijão real" />},
-	{at: 2.8, el: V('cera/c/w01.mp4', 2.4)},
-	{at: 5.15, el: V('cera/tt/t1.mp4', 0, 1)},
-	{at: 7.0, el: V('cera/c/w07.mp4', 2.6)},
-	{at: 7.92, el: V('cera/tt/t2a.mp4', 0)},
-	{at: 8.92, el: V('cera/tt/t2b.mp4', 0)},
-	{at: 9.77, el: V('cera/c/w08.mp4', 2.9)},
-	{at: 11.05, el: V('cera/c/w03.mp4', 0.4)},
-	{at: 13.7, el: V('cera/c/w04.mp4', 0.3)},
-	{at: 15.4, el: V('cera/c/w07.mp4', 3.0)},
-	{at: 17.25, el: V('cera/tt/t3.mp4', 0.6)},
-	{at: 20.42, el: V('cera/c/w05.mp4', 0.3)},
-	{at: 23.85, el: (len) => <PageScroll len={len} />},
-	{at: 26.78, el: (len) => <Packshot len={len} />},
-	{at: 30.62, el: V('cera/c/w01.mp4', 1.8)},
-	{at: 31.95, el: (len) => <Packshot len={len} />},
+	{at: 0.2, tr: 'dissolve', el: TUBE_READY ? V('cera/tube/portion.mp4', 0) : () => <TubePlaceholder label="feijão saindo do tubo + feijão real" />},
+	{at: 2.8, tr: 'zoom', el: V('cera/c/w06.mp4', 0.4)},
+	{at: 5.15, tr: 'dissolve', el: V('cera/tt/t1.mp4', 0, 0.8), grade: TT_GRADE},
+	{at: 7.55, tr: 'leak', el: V('cera/tt/t2a.mp4', 0), grade: TT_GRADE},
+	{at: 8.55, tr: 'dissolve', el: V('cera/tt/t2b.mp4', 0), grade: TT_GRADE},
+	{at: 9.45, tr: 'dissolve', el: V('cera/c/w08.mp4', 2.9)},
+	{at: 11.05, tr: 'dissolve', el: V('cera/c/c2.mp4', 1.2)},
+	{at: 13.7, tr: 'dissolve', el: V('cera/c/w04.mp4', 0.3)},
+	{at: 17.25, tr: 'zoom', el: V('cera/tt/t3.mp4', 0.6), grade: TT_GRADE},
+	{at: 20.42, tr: 'leak', el: V('cera/c/w05.mp4', 0.3)},
+	{at: 23.85, tr: 'zoom', el: (len) => <PageScroll len={len} />},
+	{at: 26.78, tr: 'leak', el: (len) => <Packshot len={len} />},
+	{at: 30.62, tr: 'dissolve', el: V('cera/c/w01.mp4', 1.5)},
+	{at: 31.95, tr: 'dissolve', el: (len) => <Packshot len={len} />},
 ];
+
+const Grain: React.FC = () => {
+	const f = useCurrentFrame();
+	return (
+		<>
+			<svg style={{position: 'absolute', inset: 0, opacity: 0.08, mixBlendMode: 'overlay'}} width={1080} height={1920}>
+				<filter id={`cg${f}`}>
+					<feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves={2} seed={f % 50} />
+					<feColorMatrix type="saturate" values="0" />
+				</filter>
+				<rect width="100%" height="100%" filter={`url(#cg${f})`} />
+			</svg>
+			<AbsoluteFill style={{background: 'radial-gradient(ellipse 85% 70% at 50% 45%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.45) 100%)'}} />
+		</>
+	);
+};
 
 // one word at a time, lower third
 const Word: React.FC<{text: string}> = ({text}) => {
@@ -184,24 +226,37 @@ export const Cera: React.FC<{hook: HookId}> = ({hook}) => {
 	});
 	return (
 		<AbsoluteFill style={{background: '#000'}}>
-			{shots.map((s, k) => {
-				const next = k + 1 < shots.length ? shots[k + 1].at : total;
-				const start = k === 0 ? 0 : s.at;
-				return (
-					<Sequence key={k} from={F(start)} durationInFrames={F(next) - F(start)}>
-						{s.el(next - start)}
-					</Sequence>
-				);
-			})}
+			<AbsoluteFill style={{filter: 'contrast(1.04) saturate(1.06) sepia(0.08)'}}>
+				{shots.map((s, k) => {
+					const nextShot = k + 1 < shots.length ? shots[k + 1] : null;
+					const end = nextShot ? nextShot.at + TR_LEN[nextShot.tr] / CERA_FPS : total;
+					const start = k === 0 ? 0 : s.at;
+					return (
+						<Sequence key={k} from={F(start)} durationInFrames={F(end) - F(start)}>
+							<TransitionIn tr={k === 0 ? 'cut' : s.tr}>
+								<AbsoluteFill style={{filter: s.grade}}>{s.el(end - start)}</AbsoluteFill>
+							</TransitionIn>
+						</Sequence>
+					);
+				})}
+			</AbsoluteFill>
+			<Grain />
 			<Sequence durationInFrames={F(4.0)}>
 				<Headline />
 			</Sequence>
-			<Words words={HOOKS[hook].words} offset={0} />
+			<Words words={HOOKS[hook].words} offset={0} until={HOOKS[hook].end} />
 			<Words words={BODY} offset={off} until={33.2} />
 			<Audio src={staticFile(`cera/vo/${hook.toLowerCase()}.mp3`)} />
 			<Sequence from={F(off)}>
 				<Audio src={staticFile('cera/vo/body.mp3')} />
 			</Sequence>
+			{shots.map((s, k) =>
+				k > 0 && (s.tr === 'zoom' || s.tr === 'leak') ? (
+					<Sequence key={`sx${k}`} from={Math.max(0, F(s.at) - 4)} durationInFrames={F(1.2)}>
+						<Audio src={staticFile('cera/sfx/swish.mp3')} volume={0.18} />
+					</Sequence>
+				) : null,
+			)}
 			<Audio src={staticFile('cera/sfx/beat.mp3')} volume={(f) => interpolate(f, [0, 10, F(total) - 20, F(total)], [0, 0.13, 0.13, 0], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'})} />
 		</AbsoluteFill>
 	);
