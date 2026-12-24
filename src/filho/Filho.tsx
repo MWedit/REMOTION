@@ -97,7 +97,7 @@ export const Filho: React.FC<{hook: HookId}> = ({hook}) => {
 		{at: A('Não conta porque') - 0.12, src: 'rosto'},
 		{at: A('E ela gosta') - 0.12, src: 'sala', from: 2.6},
 		{at: A('Do café') - 0.12, src: 'cafe'},
-		{at: A('Da chave') - 0.12, src: 'chave', origin: '40% 35%'},
+		{at: A('Da chave') - 0.12, src: 'chave', from: 2.7, origin: '40% 35%'},
 		{at: A('Cuidar da') - 0.12, src: 'dobradica', origin: '50% 45%'},
 		{at: cap, colour: true, el: <Palm land={A('cápsula') + 0.1 - cap} />},
 		{at: A('Junto com') - 0.12, src: 'casal', colour: true},
