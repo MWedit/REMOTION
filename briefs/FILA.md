@@ -1,4 +1,4 @@
-# Fila de criativos (uma demanda de cada vez; a próxima só começa com a anterior entregue)
+# Fila de criativos (liberado pelo usuário: pode adiantar as próximas em paralelo)
 Cada demanda = 3 vídeos (3 hooks × 1 CTA). CTA definido pelo usuário:
 1. AGULHA_NA_GAVETA.md — CTA AMOSTRA (matéria) — ENTREGUE
 2. 3_ERROS_JOELHO.md — CTA AMOSTRA (matéria) — ENTREGUE

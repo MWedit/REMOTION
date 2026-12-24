@@ -41,6 +41,9 @@ import {B8V4, b8v4Duration} from './b8v/B8V4';
 import {B8V5, b8v5Duration} from './b8v/B8V5';
 import {AD11H206, AD11H207, AD11H208, AD11_FPS, ad11Duration} from './ad11/AD11';
 import {FI_FPS, Filho, filhoDuration} from './filho/Filho';
+import {Dobra, dobraDuration} from './dobra/Dobra';
+import {Missa, missaDuration} from './missa/Missa';
+import {Joelheira, joelheiraDuration} from './joelheira/Joelheira';
 import {ER_FPS, Erros, errosDuration} from './erros/Erros';
 import {AG_FPS, Agulha, agulhaDuration} from './agulha/Agulha';
 import {CeraH146, CeraH147, CeraH148, CERA_FPS, ceraDuration} from './cera/Cera';
@@ -333,6 +336,17 @@ export const Root: React.FC = () => {
 			{(['H1', 'H2', 'H3'] as const).map((h) => (
 				<Composition key={h} id={`FILHO-${h}`} component={Filho} defaultProps={{hook: h}} durationInFrames={filhoDuration(h)} fps={FI_FPS} width={1080} height={1920} />
 			))}
+			{(['H1', 'H2', 'H3'] as const).map((h) => (
+				<Composition key={h} id={`MISSA-${h}`} component={Missa} defaultProps={{hook: h}} durationInFrames={missaDuration(h)} fps={FI_FPS} width={1080} height={1920} />
+			))}
+			{(['H1', 'H2', 'H3'] as const).map((h) => (
+				<Composition key={h} id={`JOELHEIRA-${h}`} component={Joelheira} defaultProps={{hook: h}} durationInFrames={joelheiraDuration(h)} fps={FI_FPS} width={1080} height={1920} />
+			))}
+			{(['H1', 'H2', 'H3'] as const).flatMap((h) =>
+				(['poltrona', 'equipe'] as const).map((ad) => (
+					<Composition key={h + ad} id={`3D-${ad.toUpperCase()}-${h}`} component={Dobra} defaultProps={{ad, hook: h}} durationInFrames={dobraDuration(ad, h)} fps={FI_FPS} width={1080} height={1920} />
+				)),
+			)}
 			{(['H1', 'H2', 'H3'] as const).flatMap((h) =>
 				(['C1', 'C2', 'C3'] as const).map((c) => (
 					<Composition key={h + c} id={`AGULHA-${h}-${c}`} component={Agulha} defaultProps={{hook: h, cta: c}} durationInFrames={agulhaDuration(h, c)} fps={AG_FPS} width={1080} height={1920} />
