@@ -10,7 +10,7 @@ BODY (instruções em sequência nas frases amarelas):
 1 "A mão vai avisando. É o botão que dá trabalho." -> CENA PRÓPRIA: dedos tentando passar o botão da camisa, bem de perto.
   "É a pulseira que ninguém fecha sozinha."
 2 "Aí a gente vai largando as coisas bonitas que sabia fazer." -> CENA PRÓPRIA: gaveta aberta com agulhas de crochê e novelo, a mão fecha a gaveta.
-3 "E mão que não trabalha endurece mais ainda." -> Parafuso tomado de ferrugem: https://www.tiktok.com/@skr_garageo/video/7593682721293121288 (0:12 a 0:13; cobrir legenda)
+3 "E mão que não trabalha endurece mais ainda." -> Parafuso tomado de ferrugem: https://www.tiktok.com/@skr_garagee/video/7593368272293121288 (0:12 a 0:13; cobrir legenda)
 4 "Cada dedinho tem dobradiça, com cartilagem igual ao joelho." -> Joelho 3D cartilagem azul: https://www.tiktok.com/@theortholab/video/7699086939718290702 (0:02,8 a 0:06; cobrir estrelinha canto de baixo)
 5 "Por isso eu trouxe o Cartilax: colágeno tipo dois, cobre e magnésio. Uma cápsula no café." -> apresentadora mostra caixa real perto da câmera com uma cápsula na outra mão. Não mostrar selo "FDA" nem bandeira da caixa até o time confirmar.
   "Dedo quente, inchado ou entortando, médico primeiro, tá? Isso não se empurra."
