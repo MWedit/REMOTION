@@ -16,8 +16,6 @@ const LEN: Record<HookId, number> = {H206: 40.52, H207: 40.52, H208: 39.14};
 const TAIL = 1.6;
 export const ad11Duration = (h: HookId) => F(LEN[h] + TAIL);
 
-// set true once public/ad11/box.png (real Cartilax box) exists
-export const BOX_READY = false;
 // set true once the orthopedist insert is in public/ad11/i/i6.mp4
 const I6_READY = true;
 
@@ -29,23 +27,35 @@ const Clip: React.FC<{src: string; from?: number}> = ({src, from = 0.3}) => (
 	<OffthreadVideo src={staticFile(src)} muted startFrom={F(from)} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
 );
 
+// real box photo; box.png is cropped above the FDA seal / flag, so its bottom edge must stay below the panel
+const BOX_W = 604;
 const BoxCard: React.FC<{arrow?: boolean}> = ({arrow}) => {
 	const f = useCurrentFrame();
-	const bob = Math.sin(f / 6) * 10;
+	const p = spring({frame: f, fps: AD11_FPS, config: {damping: 18, stiffness: 120}, durationInFrames: 18});
+	const rise = (1 - Math.min(1, p)) * 160;
+	const sweep = interpolate(f, [8, 34], [-60, 160], {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'});
+	const bob = Math.sin(f / 5) * 12;
+	const src = staticFile('ad11/box.png');
+	const mask = `url(${src})`;
 	return (
-		<AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 40%, #2f4f2a, #15210f)', alignItems: 'center', justifyContent: 'center'}}>
-			{BOX_READY ? (
-				<Img src={staticFile('ad11/box.png')} style={{height: '78%', objectFit: 'contain', filter: 'drop-shadow(0 24px 30px rgba(0,0,0,0.55))'}} />
-			) : (
-				<div style={{width: 560, padding: 40, border: '6px dashed #e9c46a', borderRadius: 26, textAlign: 'center', fontFamily: 'AdMont', color: '#f4e3b5'}}>
-					<div style={{fontSize: 60, fontWeight: 900}}>CAIXA REAL</div>
-					<div style={{fontSize: 40, fontWeight: 700, marginTop: 10}}>CARTILAX</div>
-					<div style={{fontSize: 26, fontWeight: 500, marginTop: 16, opacity: 0.7}}>aguardando foto da caixa</div>
-				</div>
-			)}
+		<AbsoluteFill>
+			<Img src={staticFile('ad11/boxbg.jpg')} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+			<AbsoluteFill style={{background: 'radial-gradient(ellipse at 50% 50%, rgba(255,240,210,0.35), rgba(40,20,5,0.35))'}} />
+			<div style={{position: 'absolute', left: (1080 - BOX_W) / 2, top: 62 + rise, width: BOX_W}}>
+				<Img src={src} style={{width: '100%', display: 'block', filter: 'drop-shadow(0 18px 26px rgba(30,15,0,0.55))'}} />
+				<div
+					style={{
+						position: 'absolute',
+						inset: 0,
+						background: `linear-gradient(105deg, transparent ${sweep - 18}%, rgba(255,255,255,0.28) ${sweep}%, transparent ${sweep + 18}%)`,
+						WebkitMaskImage: mask,
+						WebkitMaskSize: '100% 100%',
+					}}
+				/>
+			</div>
 			{arrow ? (
-				<svg style={{position: 'absolute', right: 70, bottom: 40 + bob}} width={130} height={170} viewBox="0 0 200 260">
-					<path d="M100 10 L100 190 M40 140 L100 210 L160 140" stroke="#ffd21f" strokeWidth={28} fill="none" strokeLinecap="round" strokeLinejoin="round" style={{filter: 'drop-shadow(0 6px 8px rgba(0,0,0,0.6))'}} />
+				<svg style={{position: 'absolute', right: 70, bottom: 70 - bob}} width={140} height={182} viewBox="0 0 200 260">
+					<path d="M100 20 L100 200 M40 145 L100 210 L160 145" stroke="#ffd21f" strokeWidth={30} fill="none" strokeLinecap="round" strokeLinejoin="round" style={{filter: 'drop-shadow(0 6px 8px rgba(0,0,0,0.6))'}} />
 				</svg>
 			) : null}
 		</AbsoluteFill>
@@ -61,7 +71,7 @@ const inserts = (h: HookId): Ins[] => {
 		{at: b(21) - 0.05, len: 1.8, el: <Clip src="ad11/i/i4.mp4" from={1.0} />},
 		{at: b(25) - 0.05, len: 2.0, el: <Clip src="ad11/i/i5.mp4" from={0.8} />},
 		{at: b(51) - 0.1, len: 2.0, el: <BoxCard />},
-		{at: b(76) - 0.1, len: LEN[h] + TAIL - (b(76) - 0.1), el: <BoxCard arrow />},
+		{at: b(76) - 0.1, len: LEN[h] + TAIL + 1 - (b(76) - 0.1), el: <BoxCard arrow />},
 	];
 	if (I6_READY) list.splice(5, 0, {at: b(42) - 0.05, len: 1.4, el: <Clip src="ad11/i/i6.mp4" from={0.8} />});
 	return list;

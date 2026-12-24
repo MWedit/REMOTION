@@ -20,3 +20,5 @@ CTA (3 versões):
  CTA2 QUIZ "Faz o quiz aqui embaixo e pega a rotina das mãos." -> CTX-AMOSTRA-QUIZ: dedo tocando a 1ª pergunta do quiz (gravação de tela). Lettering QUIZ DE 2 MINUTOS + seta.
  CTA3 LOW TICKET "O Cartilax tá aqui embaixo, com preço de lançamento." -> CTX-LOWTICKET-ADV: packshot caixa real. Lettering PREÇO DE LANÇAMENTO + seta. Não falar amostra grátis.
 Pendências: foto real da caixa Cartilax; links das páginas (matéria, quiz) para gravação de tela.
+
+ATUALIZAÇÃO: caixa recebida (briefs/CARTILAX_AMOSTRA_caixa.png, 10 cápsulas azul e branca). O usuário definiu como o produto do Cartilax AMOSTRA (funis CTX-AMOSTRA-ADV e CTX-AMOSTRA-QUIZ). public/ad11/box.png = recorte já sem selo FDA/bandeira. Confirmar se o LOW TICKET usa a mesma caixa.
