@@ -13,7 +13,7 @@ type Look = {src: string; from?: number; at?: number; dark?: boolean};
 // a spoken line: its audio file, length used, and the pictures that play over it
 type Line = {id: string; len: number; looks: Look[]};
 // seconds the voice in the generated clip runs behind the recorded line (measured by cross-correlation)
-export const LAG: Record<string, number> = {p1: 0.95, e4: 1.21, e7: 0.58};
+export const LAG: Record<string, number> = {p1: 0.95, p2: 1.67, p5: 1.46, e4: 1.21, e7: 0.58};
 const lip = (id: string, extra: Partial<Look> = {}): Look[] => [{src: id, from: LAG[id] ?? 0, ...extra}];
 
 const HOOKS: Record<AdId, Record<HookId, Line>> = {
