@@ -36,4 +36,7 @@ HEADLINE (0–4 s): A POLTRONA TÁ ENGANANDO SEU JOELHO
 ## Prompt recebido: POLTRONA (AD 19)
 { "formato": "9:16", "prompt": "stylized 3D animated character, soft felt and plush texture, big expressive eyes and mouth, tiny arms and legs, dark moody background, cinematic rim light, original design, no text, no logo, an overstuffed wine colored armchair with sleepy eyelids and a sly sweet smile, armrests as arms, burgundy light" }
 
-PENDÊNCIA: o doc fala em prompts de todos os personagens, mas só veio o da Poltrona. Faltam Dobradiça, Colágeno, Cobre e Magnésio (se não vierem, criar no mesmo estilo). Cobre e Magnésio têm cor/voz mas nenhuma fala neste roteiro: aparecem mudos na fala 7.
+## Prompt recebido: DOBRADIÇA (ADs 19 e 20)
+{ "formato": "9:16", "prompt": "stylized 3D animated character, soft felt and plush texture, big expressive eyes and mouth, tiny arms and legs, dark moody background, cinematic rim light, original design, no text, no logo, a small old brass door hinge with two leaf shaped plates as body, patches of rust like freckles, big worried eyes, rust orange light" }
+
+PENDÊNCIA: faltam os prompts de Colágeno, Cobre e Magnésio (se não vierem, criar no mesmo estilo). Cobre e Magnésio têm cor/voz mas nenhuma fala neste roteiro: aparecem mudos na fala 7.
