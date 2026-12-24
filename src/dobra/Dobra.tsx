@@ -13,19 +13,19 @@ type Look = {src: string; from?: number; at?: number; dark?: boolean};
 // a spoken line: its audio file, length used, and the pictures that play over it
 type Line = {id: string; len: number; looks: Look[]};
 // seconds the voice in the generated clip runs behind the recorded line (measured by cross-correlation)
-export const LAG: Record<string, number> = {};
+export const LAG: Record<string, number> = {p1: 0.95, e4: 1.21, e7: 0.58};
 const lip = (id: string, extra: Partial<Look> = {}): Look[] => [{src: id, from: LAG[id] ?? 0, ...extra}];
 
 const HOOKS: Record<AdId, Record<HookId, Line>> = {
 	poltrona: {
-		H1: {id: 'ph1', len: 4.05, looks: [{src: 'zanga'}, {src: 'sonsa', at: 2.1}]},
+		H1: {id: 'ph1', len: 4.05, looks: [{src: 'zanga', from: 1}, {src: 'sonsa', at: 2.1}]},
 		H2: {id: 'ph2', len: 3.05, looks: [{src: 'sonsa'}, {src: 'zanga', at: 1.55}]},
 		H3: {id: 'ph3', len: 3.8, looks: [{src: 'zanga', from: 1}, {src: 'sonsa', at: 1.45}]},
 	},
 	equipe: {
 		H1: {id: 'eh1', len: 4.1, looks: [{src: 'chega'}, {src: 'cobre', at: 1.6}, {src: 'magnesio', at: 2.95}]},
-		H2: {id: 'eh2', len: 4.5, looks: [{src: 'zanga'}, {src: 'cobre', at: 1.35}, {src: 'magnesio', at: 2.2}, {src: 'chega', at: 3.2}]},
-		H3: {id: 'eh3', len: 3.6, looks: [{src: 'zanga'}, {src: 'chega', at: 1.6}, {src: 'cobre', at: 2.6}]},
+		H2: {id: 'eh2', len: 4.5, looks: [{src: 'zanga', from: 1}, {src: 'cobre', at: 1.35}, {src: 'magnesio', at: 2.2}, {src: 'chega', at: 3.2}]},
+		H3: {id: 'eh3', len: 3.6, looks: [{src: 'zanga', from: 1}, {src: 'chega', at: 1.6}, {src: 'cobre', at: 2.6}]},
 	},
 };
 const BODY: Record<AdId, Line[]> = {
