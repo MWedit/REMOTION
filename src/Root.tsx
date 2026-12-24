@@ -40,6 +40,7 @@ import {B8V3, b8v3Duration} from './b8v/B8V3';
 import {B8V4, b8v4Duration} from './b8v/B8V4';
 import {B8V5, b8v5Duration} from './b8v/B8V5';
 import {AD11H206, AD11H207, AD11H208, AD11_FPS, ad11Duration} from './ad11/AD11';
+import {ER_FPS, Erros, errosDuration} from './erros/Erros';
 import {AG_FPS, Agulha, agulhaDuration} from './agulha/Agulha';
 import {CeraH146, CeraH147, CeraH148, CERA_FPS, ceraDuration} from './cera/Cera';
 
@@ -325,6 +326,9 @@ export const Root: React.FC = () => {
 			<Composition id="AD11-H206" component={AD11H206} durationInFrames={ad11Duration('H206')} fps={AD11_FPS} width={1080} height={1920} />
 			<Composition id="AD11-H207" component={AD11H207} durationInFrames={ad11Duration('H207')} fps={AD11_FPS} width={1080} height={1920} />
 			<Composition id="AD11-H208" component={AD11H208} durationInFrames={ad11Duration('H208')} fps={AD11_FPS} width={1080} height={1920} />
+			{(['H1', 'H2', 'H3'] as const).map((h) => (
+				<Composition key={h} id={`ERROS-${h}`} component={Erros} defaultProps={{hook: h}} durationInFrames={errosDuration(h)} fps={ER_FPS} width={1080} height={1920} />
+			))}
 			{(['H1', 'H2', 'H3'] as const).flatMap((h) =>
 				(['C1', 'C2', 'C3'] as const).map((c) => (
 					<Composition key={h + c} id={`AGULHA-${h}-${c}`} component={Agulha} defaultProps={{hook: h, cta: c}} durationInFrames={agulhaDuration(h, c)} fps={AG_FPS} width={1080} height={1920} />
