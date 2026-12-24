@@ -1,8 +1,8 @@
 # Fila de criativos (uma demanda de cada vez; a próxima só começa com a anterior entregue)
 Cada demanda = 3 vídeos (3 hooks × 1 CTA). CTA definido pelo usuário:
-1. AGULHA_NA_GAVETA.md — CTA AMOSTRA (matéria) — em produção
-2. 3_ERROS_JOELHO.md — CTA AMOSTRA (matéria)
-3. FILHO_H221-H223.md — CTA LOW TICKET
+1. AGULHA_NA_GAVETA.md — CTA AMOSTRA (matéria) — ENTREGUE
+2. 3_ERROS_JOELHO.md — CTA AMOSTRA (matéria) — ENTREGUE
+3. FILHO_H221-H223.md — CTA LOW TICKET — em produção
 4. MISSA_H224-H226.md — CTA LOW TICKET
 5. JOELHEIRA_H227-H229.md — CTA LOW TICKET
 6. DOBRADICA_POLTRONA_H230-H232.md — CTA LOW TICKET

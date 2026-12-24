@@ -53,11 +53,10 @@ const Types: React.FC<{second: number}> = ({second}) => {
 	const f = useCurrentFrame();
 	// the first card fills the panel until the second one pushes in
 	const open = interpolate(f, [F(second), F(second) + 9], [1, 0], {...cl, easing: (x) => 1 - Math.pow(1 - x, 3)});
-	const col = (k: number, start: number) => {
-		const p = spring({frame: f - start, fps: ER_FPS, config: {damping: 16, stiffness: 130}});
+	const col = (k: number) => {
 		const dim = k === 0 ? interpolate(f, [F(second), F(second) + 8], [1, 0.62], cl) : 1;
 		return (
-			<div style={{position: 'absolute', left: k ? 540 + open * 540 : 0, top: 0, width: k ? 540 : 540 + open * 540, height: INS_H, overflow: 'hidden', transform: k ? undefined : `translateY(${(1 - p) * -INS_H}px)`, filter: `brightness(${dim})`}}>
+			<div style={{position: 'absolute', left: k ? 540 + open * 540 : 0, top: 0, width: k ? 540 : 540 + open * 540, height: INS_H, overflow: 'hidden', filter: `brightness(${dim})`}}>
 				{k === 0 ? <Img src={staticFile('erros/pele.jpg')} style={{width: '100%', height: '100%', objectFit: 'cover'}} /> : <Clip src="knee.mp4" from={0.6} />}
 				<AbsoluteFill style={{background: 'linear-gradient(rgba(0,0,0,0.05) 35%, rgba(0,0,0,0.78) 78%)'}} />
 				<div style={{position: 'absolute', left: 0, right: 0, bottom: 70, textAlign: 'center', fontFamily: 'AdMont', fontWeight: 900, color: '#fff', lineHeight: 1.05}}>
@@ -69,8 +68,8 @@ const Types: React.FC<{second: number}> = ({second}) => {
 	};
 	return (
 		<AbsoluteFill style={{background: '#17120f'}}>
-			{col(0, 2)}
-			{col(1, F(second))}
+			{col(0)}
+			{col(1)}
 			<div style={{position: 'absolute', left: 537 + open * 543, top: 0, width: 6, height: INS_H, background: '#fff'}} />
 		</AbsoluteFill>
 	);
