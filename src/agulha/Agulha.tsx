@@ -159,7 +159,7 @@ export const InsertPanel: React.FC<{len: number; amt: number; children: React.Re
 };
 
 // 2-3 word caption blocks; never end a block on a weak word, break at punctuation
-const WEAK = /^(a|e|o|os|as|de|da|do|no|na|pra|pro|te|que|um|uma|ele|é|tem|vai|não|se|com|por|pela|sem|mas|dá|desse|essa|teu|tua|aí|cada|nem|sua|igual|ao)$/i;
+const WEAK = /^(a|e|o|os|as|de|da|do|no|na|pra|pro|te|que|um|uma|ele|é|tem|vai|não|se|com|por|pela|sem|mas|dá|desse|essa|teu|tua|aí|cada|nem|sua|igual|ao|em)$/i;
 export const blocks = (ws: W[]) => {
 	const out: {text: string; a: number; b: number}[] = [];
 	let i = 0;
