@@ -61,7 +61,7 @@ export const Joelheira: React.FC<{hook: HookId}> = ({hook}) => {
 	const over = [
 		{a: A('passa a') - 0.1, b: A('A joelheira') - 0.15, el: <Clip src="erros/i/knee" rate={0.95} />},
 		{a: A('A joelheira') + 0.45, b: A('Por dentro,') - 0.05, el: <Clip src="erros/i/gaveta" from={0.3} rate={0.9} />},
-		{a: A('cartilagem pede') - 0.1, b: A('nutriente.', true) + 0.1, el: <Img src={staticFile('joelheira/cartilagem.jpg')} style={{width: '100%', height: '100%', objectFit: 'cover', transform: 'translate(6%, -2%) scale(1.75)'}} />},
+		{a: A('cartilagem pede') - 0.1, b: A('nutriente.', true) + 0.1, el: <Img src={staticFile('joelheira/cartilagem.jpg')} style={{width: '100%', height: '100%', objectFit: 'cover', transform: 'translate(3%, -3%) scale(1.4)'}} />},
 		{a: palm, b: A('Uma cápsula') - 0.1, last: false, el: <Palm land={A('cobre,') - palm} />},
 		{a: A('Uma cápsula') - 0.15, b: doc + 0.1, first: false, el: <Clip src="joelheira/i/pires" />},
 	];
@@ -76,7 +76,7 @@ export const Joelheira: React.FC<{hook: HookId}> = ({hook}) => {
 	return (
 		<AbsoluteFill style={{background: '#000'}}>
 			<AbsoluteFill style={{transform: `translateY(${e * SHIFT}px)`}}>
-				<OffthreadVideo src={staticFile('joelheira/i/maos.mp4')} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} />
+				<OffthreadVideo src={staticFile('joelheira/i/maos_loop.mp4')} muted style={{width: '100%', height: '100%', objectFit: 'cover'}} />
 				{over.map((o, k) => (
 					<Sequence key={k} from={F(o.a)} durationInFrames={F(o.b) - F(o.a)}>
 						<Over len={o.b - o.a} first={o.first} last={o.last}>{o.el}</Over>

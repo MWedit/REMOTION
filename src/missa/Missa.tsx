@@ -1,4 +1,5 @@
 import React from 'react';
+import {Img, staticFile} from 'remotion';
 import type {HookId} from '../agulha/words';
 import {Palm, Shot, StoryAd, at, storyDuration} from '../filho/Filho';
 import {WORDS} from './words';
@@ -19,7 +20,8 @@ export const Missa: React.FC<{hook: HookId}> = ({hook}) => {
 		{at: A('Deus entende,'), src: 'missa/i/banco', origin: '50% 65%'},
 		{at: A('Quem não'), src: 'missa/i/terco', from: 0.8, origin: '45% 35%'},
 		{at: A('E foi embora'), src: 'missa/i/horta', origin: '45% 60%'},
-		{at: A('Joelho é'), src: 'missa/i/portao', rate: 0.9, origin: '40% 50%'},
+		{at: A('Joelho é'), src: 'missa/i/portao', origin: '40% 50%'},
+		{at: A('dobrou pouco,'), el: <Img src={staticFile('missa/portao.png')} style={{width: '100%', height: '100%', objectFit: 'cover', transformOrigin: '30% 48%', transform: 'scale(1.75)'}} />},
 		{at: cap, colour: true, el: <Palm land={at(ws, 'tipo dois,') - cap} />},
 		{at: A('Uma cápsula'), src: 'missa/i/perna', rate: 0.85, colour: true, origin: '60% 60%'},
 		{at: A('Sem prometer'), src: 'erros/i/knee', rate: 0.75, colour: true},

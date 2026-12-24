@@ -1,6 +1,6 @@
 import React from 'react';
-import {AbsoluteFill, Audio, OffthreadVideo, Sequence, interpolate, spring, staticFile, useCurrentFrame} from 'remotion';
-import {BoxCard, CtaLabel, INS_H} from '../agulha/Agulha';
+import {AbsoluteFill, Audio, Img, OffthreadVideo, Sequence, interpolate, spring, staticFile, useCurrentFrame} from 'remotion';
+import {CtaLabel} from '../agulha/Agulha';
 import type {HookId} from '../agulha/words';
 import {WORDS} from './words';
 
@@ -13,19 +13,19 @@ type Look = {src: string; from?: number; at?: number; dark?: boolean};
 // a spoken line: its audio file, length used, and the pictures that play over it
 type Line = {id: string; len: number; looks: Look[]};
 // seconds the voice in the generated clip runs behind the recorded line (measured by cross-correlation)
-export const LAG: Record<string, number> = {p1: 0.95, p2: 1.67, p5: 1.46, e4: 1.21, e7: 0.58};
+export const LAG: Record<string, number> = {p1: 0.95, p2: 1.67, p5: 1.46, p7: 0.58, e4: 1.21, e5: 0.72, e7: 0.58};
 const lip = (id: string, extra: Partial<Look> = {}): Look[] => [{src: id, from: LAG[id] ?? 0, ...extra}];
 
 const HOOKS: Record<AdId, Record<HookId, Line>> = {
 	poltrona: {
-		H1: {id: 'ph1', len: 4.05, looks: [{src: 'zanga', from: 1}, {src: 'sonsa', at: 2.1}]},
-		H2: {id: 'ph2', len: 3.05, looks: [{src: 'sonsa'}, {src: 'zanga', at: 1.55}]},
-		H3: {id: 'ph3', len: 3.8, looks: [{src: 'zanga', from: 1}, {src: 'sonsa', at: 1.45}]},
+		H1: {id: 'ph1', len: 4.05, looks: [{src: 'zanga', from: 1}, {src: 'sonsa', from: 0.5, at: 2.1}]},
+		H2: {id: 'ph2', len: 3.05, looks: [{src: 'sonsa', from: 0.5}, {src: 'zanga', at: 1.55}]},
+		H3: {id: 'ph3', len: 3.8, looks: [{src: 'zanga', from: 1}, {src: 'sonsa', from: 0.5, at: 1.45}]},
 	},
 	equipe: {
-		H1: {id: 'eh1', len: 4.1, looks: [{src: 'chega'}, {src: 'cobre', at: 1.6}, {src: 'magnesio', at: 2.95}]},
-		H2: {id: 'eh2', len: 4.5, looks: [{src: 'zanga', from: 1}, {src: 'cobre', at: 1.35}, {src: 'magnesio', at: 2.2}, {src: 'chega', at: 3.2}]},
-		H3: {id: 'eh3', len: 3.6, looks: [{src: 'zanga', from: 1}, {src: 'chega', at: 1.6}, {src: 'cobre', at: 2.6}]},
+		H1: {id: 'eh1', len: 4.1, looks: [{src: 'chega', from: 0.5}, {src: 'cobre', from: 1.4, at: 1.6}, {src: 'magnesio', at: 2.95}]},
+		H2: {id: 'eh2', len: 4.5, looks: [{src: 'zanga', from: 1}, {src: 'cobre', from: 1.4, at: 1.35}, {src: 'magnesio', at: 2.2}, {src: 'chega', from: 0.5, at: 3.2}]},
+		H3: {id: 'eh3', len: 3.6, looks: [{src: 'zanga', from: 1}, {src: 'chega', from: 0.5, at: 1.6}, {src: 'cobre', from: 1.4, at: 2.6}]},
 	},
 };
 const BODY: Record<AdId, Line[]> = {
@@ -36,7 +36,7 @@ const BODY: Record<AdId, Line[]> = {
 		{id: 'p4', len: 3.15, looks: lip('p4')},
 		{id: 'p5', len: 3.45, looks: lip('p5')},
 		{id: 'p6', len: 3.0, looks: lip('p6')},
-		{id: 'p7', len: 6.7, looks: [...lip('p7'), {src: 'dobra', at: 5.3}]},
+		{id: 'p7', len: 7.7, looks: [...lip('p7'), {src: 'cobre', from: 1.4, at: 0.72}, {src: 'magnesio', at: 1.35}, ...lip('p7', {from: LAG.p7 + 2.25, at: 2.25}), {src: 'dobra', from: 0.9, at: 5.3}]},
 		{id: 'p8', len: 3.45, looks: lip('p8')},
 	],
 	equipe: [
@@ -45,7 +45,7 @@ const BODY: Record<AdId, Line[]> = {
 		{id: 'e3', len: 3.4, looks: lip('e3')},
 		{id: 'e4', len: 3.7, looks: lip('e4')},
 		{id: 'e5', len: 2.2, looks: lip('e5')},
-		{id: 'e6', len: 5.4, looks: [...lip('e6'), {src: 'dobra', at: 4.2}]},
+		{id: 'e6', len: 6.6, looks: [...lip('e6'), {src: 'dobra', from: 0.9, at: 4.2}]},
 		{id: 'e7', len: 4.4, looks: lip('e7')},
 	],
 };
@@ -96,24 +96,30 @@ const Title: React.FC<{rows: string[]}> = ({rows}) => {
 	const f = useCurrentFrame();
 	const p = spring({frame: f + 5, fps: FPS, config: {damping: 14}});
 	return (
-		<div style={{position: 'absolute', left: 30, right: 30, top: 150, display: 'flex', flexDirection: 'column', alignItems: 'center', opacity: interpolate(f, [F(3.75), F(4)], [1, 0], cl), transform: `scale(${0.85 + 0.15 * p})`}}>
+		<div style={{position: 'absolute', left: 30, right: 30, top: 120, display: 'flex', flexDirection: 'column', alignItems: 'center', opacity: interpolate(f, [F(3.75), F(4)], [1, 0], cl), transform: `scale(${0.85 + 0.15 * p})`}}>
 			{rows.map((l) => (
-				<div key={l} style={{background: '#ffd21f', color: '#111', fontFamily: 'AdMont', fontWeight: 900, fontSize: 84, lineHeight: 1.04, padding: '10px 28px', marginTop: -3, borderRadius: 12, whiteSpace: 'nowrap'}}>{l}</div>
+				<div key={l} style={{background: '#ffd21f', color: '#111', fontFamily: 'AdMont', fontWeight: 900, fontSize: 78, lineHeight: 1.04, padding: '10px 28px', marginTop: -3, borderRadius: 12, whiteSpace: 'nowrap'}}>{l}</div>
 			))}
 		</div>
 	);
 };
 
-const Pack: React.FC<{label: number}> = ({label}) => (
-	<AbsoluteFill style={{background: 'radial-gradient(circle at 50% 42%, #2d6ea3 0%, #0d2740 62%, #061422 100%)'}}>
-		<div style={{position: 'absolute', left: 0, right: 0, top: 240, height: INS_H, overflow: 'hidden', borderTop: '4px solid #fff', borderBottom: '4px solid #fff'}}>
-			<BoxCard />
-		</div>
-		<Sequence from={F(label)}>
-			<div style={{position: 'absolute', left: 0, right: 0, top: 240 + INS_H + 30, height: 420}}><CtaLabel c="C3" /></div>
-		</Sequence>
-	</AbsoluteFill>
-);
+// whole real box with one capsule in front
+const Pack: React.FC<{label: number}> = ({label}) => {
+	const f = useCurrentFrame();
+	const p = spring({frame: f, fps: FPS, config: {damping: 14}});
+	const c = spring({frame: f - 12, fps: FPS, config: {damping: 9, stiffness: 130}});
+	return (
+		<AbsoluteFill style={{background: 'radial-gradient(circle at 50% 38%, #3f8cc9 0%, #123a5e 55%, #061422 100%)'}}>
+			<div style={{position: 'absolute', left: 0, right: 0, top: 1120, height: 90, background: 'radial-gradient(ellipse at 50% 50%, rgba(0,0,0,0.55), rgba(0,0,0,0) 62%)'}} />
+			<Img src={staticFile('agulha/box.png')} style={{position: 'absolute', left: '50%', top: 130, height: 1030, transform: `translateX(-50%) translateY(${(1 - p) * 300}px) scale(${(0.8 + 0.2 * p) * interpolate(f, [0, 300], [1, 1.04])})`, filter: 'drop-shadow(0 30px 40px rgba(0,0,0,0.5))'}} />
+			<Img src={staticFile('erros/capsula.png')} style={{position: 'absolute', left: 690, top: 1050 - (1 - c) * 500, width: 300, opacity: Math.min(1, c * 3), transform: `rotate(${(1 - c) * -160}deg)`, filter: 'drop-shadow(0 16px 14px rgba(0,0,0,0.5))'}} />
+			<Sequence from={F(label)}>
+				<div style={{position: 'absolute', left: 0, right: 0, top: 1200, height: 310}}><CtaLabel c="C3" /></div>
+			</Sequence>
+		</AbsoluteFill>
+	);
+};
 
 const Captions: React.FC<{id: string; a: number; end: number; top: number}> = ({id, a, end, top}) => {
 	const ws = WORDS[id];
