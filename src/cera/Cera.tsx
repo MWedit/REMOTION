@@ -207,19 +207,24 @@ const Word: React.FC<{text: string; top?: number}> = ({text, top = 1300}) => {
 	);
 };
 
-export const Words: React.FC<{words: W[]; offset: number; until?: number; top?: number}> = ({words, offset, until, top}) => (
-	<>
-		{words.map(([w, a], k) => {
-			const next = k + 1 < words.length ? words[k + 1][1] : (until ?? a + 0.6);
-			const end = Math.min(next, words[k][2] + 0.35);
-			return (
-				<Sequence key={k} from={F(a + offset)} durationInFrames={Math.max(2, F(end + offset) - F(a + offset))}>
-					<Word text={w} top={top} />
-				</Sequence>
-			);
-		})}
-	</>
-);
+export const Words: React.FC<{words: W[]; offset: number; until?: number; top?: number}> = ({words, offset, until, top}) => {
+	// each word starts at least 3 frames after the previous one, so two never share a frame
+	const starts: number[] = [];
+	words.forEach(([, a], k) => starts.push(Math.max(F(a + offset), k ? starts[k - 1] + 3 : 0)));
+	return (
+		<>
+			{words.map(([w, a, e], k) => {
+				const next = k + 1 < words.length ? starts[k + 1] : F((until ?? a + 0.6) + offset);
+				const end = Math.min(next, F(e + 0.35 + offset));
+				return (
+					<Sequence key={k} from={starts[k]} durationInFrames={Math.max(1, end - starts[k])}>
+						<Word text={w} top={top} />
+					</Sequence>
+				);
+			})}
+		</>
+	);
+};
 
 const Headline: React.FC = () => {
 	const f = useCurrentFrame();
