@@ -49,6 +49,7 @@ import {AG_FPS, Agulha, agulhaDuration} from './agulha/Agulha';
 import {PacoteH137, PacoteH138, PacoteH139, pacoteDuration} from './pacote/Pacote';
 import {AD_FPS} from './pacote/SplitAd';
 import {TercaH143, TercaH144, TercaH145, tercaDuration} from './terca/Terca';
+import {OFI_FPS, OficinaH185, OficinaH186, OficinaH187, oficinaDuration} from './oficina/Oficina';
 import {GelH140, GelH141, GelH142, gelDuration} from './gel/Gel';
 import {CeraH146, CeraH147, CeraH148, CERA_FPS, ceraDuration} from './cera/Cera';
 
@@ -338,6 +339,9 @@ export const Root: React.FC = () => {
 			<Composition id="TERCA-H143" component={TercaH143} durationInFrames={tercaDuration('H143')} fps={AD_FPS} width={1080} height={1920} />
 			<Composition id="TERCA-H144" component={TercaH144} durationInFrames={tercaDuration('H144')} fps={AD_FPS} width={1080} height={1920} />
 			<Composition id="TERCA-H145" component={TercaH145} durationInFrames={tercaDuration('H145')} fps={AD_FPS} width={1080} height={1920} />
+			<Composition id="OFICINA-H185" component={OficinaH185} durationInFrames={oficinaDuration('H185')} fps={OFI_FPS} width={1080} height={1920} />
+			<Composition id="OFICINA-H186" component={OficinaH186} durationInFrames={oficinaDuration('H186')} fps={OFI_FPS} width={1080} height={1920} />
+			<Composition id="OFICINA-H187" component={OficinaH187} durationInFrames={oficinaDuration('H187')} fps={OFI_FPS} width={1080} height={1920} />
 			<Composition id="CERA-H146" component={CeraH146} durationInFrames={ceraDuration('H146')} fps={CERA_FPS} width={1080} height={1920} />
 			<Composition id="CERA-H147" component={CeraH147} durationInFrames={ceraDuration('H147')} fps={CERA_FPS} width={1080} height={1920} />
 			<Composition id="AD11-H206" component={AD11H206} durationInFrames={ad11Duration('H206')} fps={AD11_FPS} width={1080} height={1920} />
