@@ -10,4 +10,4 @@ Cada demanda = 3 vídeos (3 hooks × 1 CTA). CTA definido pelo usuário:
 8. CERA_PACOTE_H137-H139.md — Vicron Cera, CTA AMOSTRA GRÁTIS — ENTREGUE
 9. CERA_GEL_H140-H142.md — Vicron Cera, CTA AMOSTRA GRÁTIS — ENTREGUE
 10. CERA_TERCA_H143-H145.md — Vicron Cera, CTA AMOSTRA GRÁTIS — ENTREGUE
-11. CERA_OFICINA_H185-H187.md — Vicron Cera, UGC oficina, CTA teste + AMOSTRA GRÁTIS — em produção
+11. CERA_OFICINA_H185-H187.md — Vicron Cera, UGC oficina, CTA teste + AMOSTRA GRÁTIS — ENTREGUE (telas da página e do quiz são provisórias)
