@@ -7,3 +7,6 @@ Cada demanda = 3 vídeos (3 hooks × 1 CTA). CTA definido pelo usuário:
 5. JOELHEIRA_H227-H229.md — CTA LOW TICKET → **ENTREGUE** (H227, H228, H229)
 6. DOBRADICA_POLTRONA_H230-H232.md — CTA LOW TICKET → **ENTREGUE** (H230, H231, H232)
 7. EQUIPE_DOBRADICA_H233-H235.md — CTA LOW TICKET (última demanda) → **ENTREGUE** (H233, H234, H235)
+8. CERA_PACOTE_H137-H139.md — Vicron Cera, CTA AMOSTRA GRÁTIS — em produção
+9. CERA_GEL_H140-H142.md — Vicron Cera, CTA AMOSTRA GRÁTIS — em produção
+10. CERA_TERCA_H143-H145.md — Vicron Cera, CTA AMOSTRA GRÁTIS — em produção

@@ -22,7 +22,7 @@ const TAIL = 0.9;
 export const ceraDuration = (h: HookId) => F(bodyOffset(h) + 33.2 + TAIL);
 
 // ---------- visual blocks ----------
-const Clip: React.FC<{src: string; from: number; len: number; rate?: number; zoom?: [number, number]}> = ({src, from, len, rate = 1, zoom = [1.02, 1.1]}) => {
+export const Clip: React.FC<{src: string; from: number; len: number; rate?: number; zoom?: [number, number]}> = ({src, from, len, rate = 1, zoom = [1.02, 1.1]}) => {
 	const f = useCurrentFrame();
 	const z = interpolate(f / CERA_FPS, [0, len], zoom, {extrapolateRight: 'clamp'});
 	return (
@@ -94,7 +94,7 @@ const TubeHero: React.FC<{len: number; tag?: boolean; size?: number; dy?: number
 	);
 };
 
-const Packshot: React.FC<{len: number}> = ({len}) => {
+export const Packshot: React.FC<{len: number}> = ({len}) => {
 	const f = useCurrentFrame();
 	const p = spring({frame: f - 4, fps: CERA_FPS, config: {damping: 14}});
 	const bob = Math.sin(f / 6) * 14;
@@ -112,15 +112,15 @@ const Packshot: React.FC<{len: number}> = ({len}) => {
 	);
 };
 
-type Tr = 'cut' | 'dissolve' | 'zoom' | 'leak';
-type Shot = {at: number; tr: Tr; el: (len: number) => React.ReactNode; grade?: string};
+export type Tr = 'cut' | 'dissolve' | 'zoom' | 'leak';
+export type Shot = {at: number; tr: Tr; el: (len: number) => React.ReactNode; grade?: string};
 const V = (src: string, from: number, rate = 1) => (len: number) => <Clip src={src} from={from} len={len} rate={rate} />;
 const TT_GRADE = 'sepia(0.28) saturate(1.1) contrast(1.06) brightness(0.98)';
 
-const TR_LEN: Record<Tr, number> = {cut: 0, dissolve: 10, zoom: 8, leak: 12};
+export const TR_LEN: Record<Tr, number> = {cut: 0, dissolve: 10, zoom: 8, leak: 12};
 
 // incoming shot drawn on top of the outgoing one during the overlap
-const TransitionIn: React.FC<{tr: Tr; children: React.ReactNode}> = ({tr, children}) => {
+export const TransitionIn: React.FC<{tr: Tr; children: React.ReactNode}> = ({tr, children}) => {
 	const f = useCurrentFrame();
 	const T = TR_LEN[tr];
 	if (T === 0 || f >= T) return <AbsoluteFill>{children}</AbsoluteFill>;
@@ -167,7 +167,7 @@ const BODY_SHOTS: Shot[] = [
 	{at: 31.95, tr: 'dissolve', el: (len) => <Packshot len={len} />},
 ];
 
-const Grain: React.FC = () => {
+export const Grain: React.FC = () => {
 	const f = useCurrentFrame();
 	return (
 		<>
@@ -184,13 +184,13 @@ const Grain: React.FC = () => {
 };
 
 // one word at a time, lower third
-const Word: React.FC<{text: string}> = ({text}) => {
+const Word: React.FC<{text: string; top?: number}> = ({text, top = 1300}) => {
 	const f = useCurrentFrame();
 	const s = interpolate(f, [0, 3], [0.82, 1], {extrapolateRight: 'clamp'});
 	const clean = text.replace(/[.,!?]/g, '').toUpperCase();
 	const size = Math.min(120, Math.floor(920 / (clean.length * 0.72)));
 	return (
-		<div style={{position: 'absolute', left: 0, right: 0, top: 1300, textAlign: 'center', transform: `scale(${s})`}}>
+		<div style={{position: 'absolute', left: 0, right: 0, top, textAlign: 'center', transform: `scale(${s})`}}>
 			<span
 				style={{
 					fontFamily: 'CeraMont',
@@ -207,14 +207,14 @@ const Word: React.FC<{text: string}> = ({text}) => {
 	);
 };
 
-const Words: React.FC<{words: W[]; offset: number; until?: number}> = ({words, offset, until}) => (
+export const Words: React.FC<{words: W[]; offset: number; until?: number; top?: number}> = ({words, offset, until, top}) => (
 	<>
 		{words.map(([w, a], k) => {
 			const next = k + 1 < words.length ? words[k + 1][1] : (until ?? a + 0.6);
 			const end = Math.min(next, words[k][2] + 0.35);
 			return (
 				<Sequence key={k} from={F(a + offset)} durationInFrames={Math.max(2, F(end + offset) - F(a + offset))}>
-					<Word text={w} />
+					<Word text={w} top={top} />
 				</Sequence>
 			);
 		})}

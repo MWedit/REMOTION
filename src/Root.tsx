@@ -46,6 +46,10 @@ import {Missa, missaDuration} from './missa/Missa';
 import {Joelheira, joelheiraDuration} from './joelheira/Joelheira';
 import {ER_FPS, Erros, errosDuration} from './erros/Erros';
 import {AG_FPS, Agulha, agulhaDuration} from './agulha/Agulha';
+import {PacoteH137, PacoteH138, PacoteH139, pacoteDuration} from './pacote/Pacote';
+import {AD_FPS} from './pacote/SplitAd';
+import {TercaH143, TercaH144, TercaH145, tercaDuration} from './terca/Terca';
+import {GelH140, GelH141, GelH142, gelDuration} from './gel/Gel';
 import {CeraH146, CeraH147, CeraH148, CERA_FPS, ceraDuration} from './cera/Cera';
 
 export const Root: React.FC = () => {
@@ -325,6 +329,15 @@ export const Root: React.FC = () => {
 			<Composition id="H108B8-V3-COM-LEGENDA" component={B8V3} durationInFrames={b8v3Duration} fps={B8_FPS} width={1080} height={1920} />
 			<Composition id="H108B8-V4-COM-LEGENDA" component={B8V4} durationInFrames={b8v4Duration} fps={B8_FPS} width={1080} height={1920} />
 			<Composition id="H108B8-V5-COM-LEGENDA" component={B8V5} durationInFrames={b8v5Duration} fps={B8_FPS} width={1080} height={1920} />
+			<Composition id="PACOTE-H137" component={PacoteH137} durationInFrames={pacoteDuration('H137')} fps={AD_FPS} width={1080} height={1920} />
+			<Composition id="PACOTE-H138" component={PacoteH138} durationInFrames={pacoteDuration('H138')} fps={AD_FPS} width={1080} height={1920} />
+			<Composition id="PACOTE-H139" component={PacoteH139} durationInFrames={pacoteDuration('H139')} fps={AD_FPS} width={1080} height={1920} />
+			<Composition id="GEL-H140" component={GelH140} durationInFrames={gelDuration('H140')} fps={AD_FPS} width={1080} height={1920} />
+			<Composition id="GEL-H141" component={GelH141} durationInFrames={gelDuration('H141')} fps={AD_FPS} width={1080} height={1920} />
+			<Composition id="GEL-H142" component={GelH142} durationInFrames={gelDuration('H142')} fps={AD_FPS} width={1080} height={1920} />
+			<Composition id="TERCA-H143" component={TercaH143} durationInFrames={tercaDuration('H143')} fps={AD_FPS} width={1080} height={1920} />
+			<Composition id="TERCA-H144" component={TercaH144} durationInFrames={tercaDuration('H144')} fps={AD_FPS} width={1080} height={1920} />
+			<Composition id="TERCA-H145" component={TercaH145} durationInFrames={tercaDuration('H145')} fps={AD_FPS} width={1080} height={1920} />
 			<Composition id="CERA-H146" component={CeraH146} durationInFrames={ceraDuration('H146')} fps={CERA_FPS} width={1080} height={1920} />
 			<Composition id="CERA-H147" component={CeraH147} durationInFrames={ceraDuration('H147')} fps={CERA_FPS} width={1080} height={1920} />
 			<Composition id="AD11-H206" component={AD11H206} durationInFrames={ad11Duration('H206')} fps={AD11_FPS} width={1080} height={1920} />
