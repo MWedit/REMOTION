@@ -218,8 +218,8 @@ const Captions: React.FC = () => {
 		<div style={{position: 'absolute', left: 50, right: 50, top, height: 170, display: 'flex', alignItems: 'center', justifyContent: 'center', textAlign: 'center', textWrap: 'balance', fontFamily: 'Fala', fontWeight: 750, fontSize: 70, lineHeight: 1.12, color: '#fff8ea', textShadow: CAP} as React.CSSProperties}>
 			<div>
 				{PHRASES[k].map((w, i) => {
-					const end = PHRASES[k][i + 1]?.[1] ?? w[2] + 0.1;
-					const on = interpolate(f, [F(w[1]) - 2, F(w[1]) + 1, F(end), F(end) + 4], [0, 1, 1, 0], clamp);
+					const end = Math.max(F(w[1]) + 2, F(PHRASES[k][i + 1]?.[1] ?? w[2] + 0.1));
+					const on = interpolate(f, [F(w[1]) - 2, F(w[1]) + 1, end, end + 4], [0, 1, 1, 0], clamp);
 					return (
 						<React.Fragment key={i}>
 							{i ? ' ' : ''}
