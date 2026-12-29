@@ -242,7 +242,7 @@ const BEDS: Bed[] = [
 	{src: 'sfx/esforco.mp3', at: 0, to: 2.45, v: 1, from: 0.1, in: 0.02, out: 0.1},
 	{src: 'sfx/dedos.mp3', at: T(10.5), to: T(15.95), v: 0.3, from: 0.1, rate: 0.9, in: 0.1},
 	{src: 'sfx/xicara.mp3', at: T(20.6), to: T(23.0), v: 0.28, from: 2.25, in: 0.1},
-	{src: 'sfx/botao.mp3', at: T(23.0), to: T(25.2), v: 0.45, from: 0.2, in: 0.1},
+	{src: 'sfx/botao.mp3', at: T(23.0), to: T(24.35), v: 0.3, from: 0.2, in: 0.1, out: 0.3},
 	// milk on the fire
 	{src: 'sfx/ferve.mp3', at: LEITE, to: T(53.5) - 0.3, v: 0.085, in: 0.25, out: 0.3},
 	{src: 'sfx/l1.mp3', at: LEITE, to: LEITE + 3.05, v: 0.42, in: 0.1, out: 0.25},
