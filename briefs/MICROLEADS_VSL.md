@@ -41,4 +41,15 @@ Pendente de decisão do usuário: avatar, voz, produto (VSL diz Artro100, briefi
 - Som: quintal no gancho, violão nas perguntas, batida seca em "E volta", música some no teste da mão (2 s só com respiração), volta mais firme na virada, some antes do corte.
 - Trilhas e efeitos são provisórios até chegar a pasta do usuário.
 - V1.1: efeitos trocados pelos do usuário (`public/sfx_heitor/`); música ainda provisória. Vídeo igual ao V1.0.
-- MCLD 02: usuário pediu para começar (29/12); copy ainda não chegou. Usar SFX e trilhas da biblioteca do usuário.
+
+## MCLD 02 · plano (copy recebida em 29/12: `MCLD02_briefing.docx`)
+Nome: `MCLD 02 - VSL V1.0 {CTX-KIT-VSL-RIP-ARTRO100}`. Mulher de 60, cozinha simples, avental. Copy palavra por palavra. Avatar e voz em aprovação antes de produzir.
+1. GANCHO: ela força a tampa e não gira, sem corte. Card NÃO É FALTA DE FORÇA. Sem música na 1ª frase, só tampa e respiração; piano baixo depois.
+2. A MÃO: close dos dedos que não envolvem a tampa, xícara tremendo, botão da blusa. Cards A TAMPA / A XÍCARA / O BOTÃO.
+3. JÁ TENTOU: cartela, bisnaga, caixa, guia, um por um ao lado do pote, toque seco em cada. Card ALIVIA… E VOLTA.
+4. LEITE: plano contínuo sem corte: sobe, derrama, pano, sobe e derrama de novo; ela sempre ao lado do fogão, fogo baixo. Cards O REMÉDIO LIMPA O QUE DERRAMOU / O FOGO CONTINUA ACESO. Som real de fervura e pano.
+5. NA SUA MÃO É IGUAL: botão do fogão gira, chama apaga, leite baixa; volta ao pote; animação da junta da mão com chama que se apaga. Card É PRECISO FECHAR O GÁS LÁ DENTRO. Música sobe um pouco.
+6. POTE NA MESA: ela põe o pote e sai do quadro; câmera parada. Card UM POTE FECHADO. Música quase some, voz mais baixa. Não mostrar mãe nem pesquisador.
+7. EMENDA: mar de Okinawa ao amanhecer; música some; corte seco no 0:00.
+Regras: mesmo pote do começo ao fim; remédios sem marca; nada de suplemento, cápsula, Cartilax, preço, Dr. Rogério, jaleco, nome ou profissão. SFX e trilhas da biblioteca do usuário.
+Antes de entregar: até 3 min falados; última frase emenda na VSL; corpo da VSL intocado. O link do card é tarefa da equipe.
