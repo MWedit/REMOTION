@@ -69,3 +69,9 @@ Copy: `MCLD03_briefing.docx`, palavra por palavra. A senhora de 72 não fala; vo
 - Som: sem música no gancho, despertador longe; tique a cada salto; piano entra no teste; toque sutil por sinal; abre em Okinawa; some no corte.
 - Em aprovação: senhora e voz.
 - Vozes rodada 2 (seed 21, speed 0.95; D/E/F criadas a partir de um rosto): D `6674ecb2b2534bb59f5f90fd2e8e9f02` pitchShift -4; E `c3f4e002d6a444b1bf01dceac993b8d0` pitchShift -2; F `bde90e6e2fe643b285fa4838831eec44` pitchShift -2; G `e808da2329754929803c8bd98dc36857` (catálogo, Lucilene).
+
+## MCLD 03 - producao
+- Voz D, senhora A (escolha da producao; so a voz foi definida na aprovacao).
+- Estilo: camera de casa + despertador de LED (Handjet / DSEG7 / Chakra Petch); Okinawa sem relogio, letra limpa com luz de amanhecer.
+- Composicao `MCLD-03` em `src/mcld/Mcld03.tsx`; SFX e trilha da pasta do editor (tales_of_the_mind).
+- Sons licenciados ficam fora do repositorio (ver .gitignore).
