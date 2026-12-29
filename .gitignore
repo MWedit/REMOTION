@@ -3,3 +3,6 @@ out/
 .DS_Store
 *.log
 public/mitos/body.mp4
+
+# trilhas comerciais do usuário: não publicar (repositório público)
+public/trilhas/
