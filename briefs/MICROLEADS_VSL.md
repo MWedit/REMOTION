@@ -40,3 +40,4 @@ Pendente de decisão do usuário: avatar, voz, produto (VSL diz Artro100, briefi
 - Texto na tela de cada bloco como no briefing; legenda no estilo da VSL (Montserrat branca com sombra).
 - Som: quintal no gancho, violão nas perguntas, batida seca em "E volta", música some no teste da mão (2 s só com respiração), volta mais firme na virada, some antes do corte.
 - Trilhas e efeitos são provisórios até chegar a pasta do usuário.
+- V1.1: efeitos trocados pelos do usuário (`public/sfx_heitor/`); música ainda provisória. Vídeo igual ao V1.0.

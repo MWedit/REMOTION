@@ -178,23 +178,24 @@ const BEDS: Bed[] = [
 	{src: 'sfx/resp.mp3', at: 46.6, to: 48.75, v: 1, in: 0.05, out: 0.1},
 	{src: 'sfx/amanhecer.mp3', at: 77.35, to: 81.8, v: 0.5, in: 0.3, out: 0.25},
 ];
-const HITS: {src: string; at: number; v: number; rate?: number}[] = [
-	{src: 'thud', at: 3.08, v: 0.3},
-	{src: 'whoosh', at: 6.45, v: 0.07},
-	{src: 'whooshlow', at: 9.7, v: 0.22},
-	{src: 'folha', at: 13.75, v: 0.16},
-	{src: 'thud', at: 20.56, v: 0.24},
-	{src: 'whoosh', at: 21, v: 0.06},
-	{src: 'airy', at: 23.3, v: 0.08},
-	{src: 'coracao', at: 29.36, v: 0.3},
-	{src: 'whoosh', at: 30.2, v: 0.06},
-	{src: 'objetos', at: 39.6, v: 0.1},
-	{src: 'objetos', at: 40.9, v: 0.13},
-	{src: 'impacto', at: 41.84, v: 0.6},
-	{src: 'whooshlow', at: 57.9, v: 0.16},
-	{src: 'whooshlow', at: 64.8, v: 0.28},
-	...[66, 67.9, 69.6, 71.2, 72.6].map((at, k) => ({src: 'coracao', at, v: 0.2 + k * 0.045})),
-	{src: 'airy', at: 76.98, v: 0.07},
+// the editor's own effects (public/sfx_heitor): `hit` is where the peak lands, `pk`/`lvl` are the file's peak time and level, `db` the level wanted
+type Hit = {src: string; hit: number; pk: number; lvl: number; db: number; len?: number};
+const HITS: Hit[] = [
+	{src: 'impact_bass', hit: 3.14, pk: 0.08, lvl: -6, db: -21, len: 1.2},
+	{src: 'swoosh_extra_short', hit: 6.75, pk: 0.36, lvl: -24, db: -31},
+	{src: 'long_whoosh', hit: 10.26, pk: 1.12, lvl: -9, db: -24, len: 3},
+	{src: 'film_burn_01', hit: 12.4, pk: 0.26, lvl: -24, db: -31},
+	{src: 'film_burn_02', hit: 14.6, pk: 0.18, lvl: -17, db: -32},
+	{src: 'long_sub_2', hit: 20.66, pk: 0.9, lvl: -10, db: -21},
+	{src: 'swoosh_extra_short', hit: 21.22, pk: 0.36, lvl: -24, db: -31},
+	{src: 'whoosh_two', hit: 23.78, pk: 0.52, lvl: -21, db: -28},
+	{src: 'swoosh_extra_short', hit: 30.42, pk: 0.36, lvl: -24, db: -31},
+	{src: 'film_burn_02', hit: 37.08, pk: 0.18, lvl: -17, db: -32},
+	{src: 'impact', hit: 41.92, pk: 0.3, lvl: -3, db: -12, len: 1.1},
+	{src: 'whoosh_two', hit: 58.82, pk: 0.52, lvl: -21, db: -29},
+	{src: 'riser_1', hit: 65.32, pk: 4.22, lvl: -12, db: -27},
+	{src: 'sub_zero', hit: 65.42, pk: 0.72, lvl: -7, db: -20, len: 3},
+	{src: 'film_burn_01', hit: 77.56, pk: 0.26, lvl: -24, db: -28},
 ];
 
 export const Mcld01: React.FC = () => (
@@ -225,9 +226,25 @@ export const Mcld01: React.FC = () => (
 				</Sequence>
 			);
 		})}
-		{HITS.map((h, k) => (
-			<Sequence key={`h${k}`} from={F(h.at)} durationInFrames={F(2.5)}>
-				<Audio src={staticFile(`${D}/sfx/${h.src}.mp3`)} volume={h.v} />
+		{HITS.map((h, k) => {
+			const n = F(h.len ?? h.pk + 1.2);
+			return (
+				<Sequence key={`h${k}`} from={F(h.hit - h.pk)} durationInFrames={n}>
+					<Audio src={staticFile(`sfx_heitor/${h.src}.mp3`)} volume={(f) => 10 ** ((h.db - h.lvl) / 20) * interpolate(f, [n - 8, n], [1, 0], clamp)} />
+				</Sequence>
+			);
+		})}
+		{/* heartbeat: twice on "dói parado", then growing while the dots gather */}
+		<Sequence from={F(29.36)} durationInFrames={F(1.05)}>
+			<Audio src={staticFile('sfx_heitor/heartbeat.mp3')} volume={0.22} />
+		</Sequence>
+		<Sequence from={F(66)} durationInFrames={F(7.8)}>
+			<Audio src={staticFile('sfx_heitor/heartbeat.mp3')} volume={(f) => interpolate(f, [0, F(6.4), F(7.5), F(7.8)], [0.1, 0.3, 0.3, 0], clamp)} />
+		</Sequence>
+		{/* things sliding on the table */}
+		{[39.6, 40.9].map((at) => (
+			<Sequence key={at} from={F(at)} durationInFrames={F(1.7)}>
+				<Audio src={staticFile(`${D}/sfx/objetos.mp3`)} volume={0.12} />
 			</Sequence>
 		))}
 	</AbsoluteFill>
