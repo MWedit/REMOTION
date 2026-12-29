@@ -12,3 +12,5 @@ Cada demanda = 3 vídeos (3 hooks × 1 CTA). CTA definido pelo usuário:
 10. CERA_TERCA_H143-H145.md — Vicron Cera, CTA AMOSTRA GRÁTIS — ENTREGUE
 11. CERA_OFICINA_H185-H187.md — Vicron Cera, UGC oficina, CTA teste + AMOSTRA GRÁTIS — ENTREGUE (telas da página e do quiz são provisórias)
 12. CERA_VARANDA_H230-H232.md — Vicron Cera, UGC varanda, CTA matéria + PREÇO DE LANÇAMENTO — ENTREGUE (matéria do Efeito Gaveta provisória)
+13. CARTILAX_FEIRA_H317-H319.md — Cartilax, vox pop na feira, CTA matéria + PREÇO DE LANÇAMENTO — em produção
+14. **Cartilax bengala** · H269 / H270 / H271 · CTX-AMOSTRA-QUIZ · `BENGALA_H269-H271.md` · na fila, depois da feira
