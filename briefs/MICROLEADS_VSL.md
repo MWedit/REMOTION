@@ -10,3 +10,19 @@ Pedido de 29/12:
 Falta chegar: a VSL, a pasta de efeitos e trilhas, o briefing e a copy.
 
 Pausado a pedido do usuário (não retomar sem ele pedir): Feira H317-H319 (H317 e H318 renderizados, H319 não), Bengala H269-H271 (vozes e 6 imagens geradas), Unboxing H314-H316 (vozes e 2 a 4 imagens geradas).
+
+# Análise (29/12)
+
+Recebidos: VSL (`play_480p.mp4`, 640x854, 3:4, 29,97 fps, 47:26) e briefing da MCLD 01 (`MCLD01_briefing.docx`). O briefing pede cerca de 2 min, teto de 3:00.
+
+Mapa da VSL:
+- 0:00-0:30 mulher com faixa amarela + depoimentos do chá · 0:30-3:50 microlead atual (senhor japonês e médico), 129 palavras/min
+- 3:55 lead do Dr. Rogério, 205 palavras/min · 5:58-8:00 depoimentos · 8:40 apresentação · 9:30-13:50 história da mãe
+- 13:50-17:00 Okinawa e Dr. Tanaka · 17:12-21:20 mecanismo (proteína da dor) · 22:00-28:30 quatro compostos e estudos
+- 29:40-32:45 criação da fórmula · 33:00 produto Artro100 · 33:20 oferta · 41:33 preço · 42:20 bônus · 44:50 garantia · 45:55 dois caminhos
+- cerca de 811 mudanças de imagem, média de 3 a 4 s. Volume: -10,5 LUFS nos 90 s iniciais, perto de -20 depois.
+
+Emenda: MCLD 01 entra na frente do 0:00, corte seco, música some no corte, lead original fica inteira (observação do editor vale sobre o cabeçalho).
+Os tempos citados no briefing estão de 15 a 40 s adiantados em relação a este arquivo.
+
+Pendente de decisão do usuário: avatar, voz, produto (VSL diz Artro100, briefing cita Cartilax), frases de risco, estilo caseiro x cinematográfico, referência 05 (link do Drive fechado). Nada em produção ainda.
