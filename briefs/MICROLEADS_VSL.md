@@ -59,3 +59,12 @@ MCLD 02 escolhas: usuário ficou com a AVATAR B e pediu voz menos genérica e co
 - Avatar B, voz F. Texto igual ao briefing. Código: `src/mcld/Mcld02.tsx`; cenas e som: `public/mcld2/`.
 - Trilha do usuário: `sharon_mansur_piano_tales` (entra depois da 1ª frase, sobe quando o gás fecha, quase some no pote, acaba antes do corte). SFX do usuário em `public/sfx_heitor/`; leite, pano, toques e botão são o som das próprias cenas ou de foley.
 - Letreiro próprio (pedido: cada microlead com um visual diferente): Fraunces com glow, sem caixas. Brasa = dor, branco = alívio, azul = gás. Legenda em Outfit com a palavra falada acesa. A MCLD 03 deve ter um terceiro estilo.
+
+## MCLD 03 (relógio da câmera de casa) · plano
+Copy: `MCLD03_briefing.docx`, palavra por palavra. A senhora de 72 não fala; voz feminina em off, 50 e poucos.
+- Senhoras (HeyGen project_file): A `1040e80a-5402-4d0e-92ce-e41f76c93273` (quarto azul, chão vermelho), B `552463ad-fdcd-4452-85c6-f5939deb10bc` (trança, quarto creme).
+- Vozes (seed 21, speed 0.95, boost 0.8): A `2494eb526ef345c69c24df3b3b741e32`, B `09d6b97bf8074414ba34dff0b363fcd0`, C `dfc03a5da0834f6880ebb3fd4b34d716`.
+- Terceiro estilo de texto: letra e relógio de câmera (o usuário liberou a identidade visual); Okinawa limpa, sem relógio.
+- Relógio: 06:02, 06:04, 06:07, 06:11 (mesmo ângulo) · 07:40 degrau · 10:15 joelho · 14:30 cartela · Okinawa sem hora · 06:02 · mar.
+- Som: sem música no gancho, despertador longe; tique a cada salto; piano entra no teste; toque sutil por sinal; abre em Okinawa; some no corte.
+- Em aprovação: senhora e voz.
