@@ -68,3 +68,4 @@ Copy: `MCLD03_briefing.docx`, palavra por palavra. A senhora de 72 não fala; vo
 - Relógio: 06:02, 06:04, 06:07, 06:11 (mesmo ângulo) · 07:40 degrau · 10:15 joelho · 14:30 cartela · Okinawa sem hora · 06:02 · mar.
 - Som: sem música no gancho, despertador longe; tique a cada salto; piano entra no teste; toque sutil por sinal; abre em Okinawa; some no corte.
 - Em aprovação: senhora e voz.
+- Vozes rodada 2 (seed 21, speed 0.95; D/E/F criadas a partir de um rosto): D `6674ecb2b2534bb59f5f90fd2e8e9f02` pitchShift -4; E `c3f4e002d6a444b1bf01dceac993b8d0` pitchShift -2; F `bde90e6e2fe643b285fa4838831eec44` pitchShift -2; G `e808da2329754929803c8bd98dc36857` (catálogo, Lucilene).
