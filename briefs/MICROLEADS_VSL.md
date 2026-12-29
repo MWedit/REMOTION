@@ -26,3 +26,11 @@ Emenda: MCLD 01 entra na frente do 0:00, corte seco, música some no corte, lead
 Os tempos citados no briefing estão de 15 a 40 s adiantados em relação a este arquivo.
 
 Pendente de decisão do usuário: avatar, voz, produto (VSL diz Artro100, briefing cita Cartilax), frases de risco, estilo caseiro x cinematográfico, referência 05 (link do Drive fechado). Nada em produção ainda.
+
+# Decisões do usuário (29/12)
+- Copy 100% igual ao documento, sem suavizar nem trocar palavra.
+- A VSL recebida é só referência; as microleads são para Cartilax (nesta peça não aparece produto).
+- Duração livre: ritmo ágil, sem pausas longas.
+- Aprovar avatar e voz ANTES da edição. Opções enviadas: avatares A e B, vozes A, B e C (`renders/microleads/aprovacao/`).
+- Pronúncia em português do Brasil: revisar antes de gerar. "Vicron Cera" se fala "Céra", com E aberto (usar o dicionário de pronúncia, /ˈsɛɾɐ/).
+- Revisar imagem, prompt e texto antes de cada geração no Higgsfield e no HeyGen.
