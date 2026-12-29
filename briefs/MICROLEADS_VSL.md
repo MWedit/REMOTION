@@ -54,3 +54,8 @@ Nome: `MCLD 02 - VSL V1.0 {CTX-KIT-VSL-RIP-ARTRO100}`. Mulher de 60, cozinha sim
 Regras: mesmo pote do começo ao fim; remédios sem marca; nada de suplemento, cápsula, Cartilax, preço, Dr. Rogério, jaleco, nome ou profissão. SFX e trilhas da biblioteca do usuário.
 Antes de entregar: até 3 min falados; última frase emenda na VSL; corpo da VSL intocado. O link do card é tarefa da equipe.
 MCLD 02 escolhas: usuário ficou com a AVATAR B e pediu voz menos genérica e com a cara dela. Rodada 2 de vozes (HeyGen, seed 21, speed 0.95): D = Lourdes do catálogo `8514c9f3863c454d80cb32d1488d4e63`; E = `364557979f0e459a9626a7ab6c1a5953` com pitchShift -4; F = `ad9dd61cfd1d466595c8e67c7bedf620` com pitchShift -3. Avatar B = project_file `03a31d10-4790-4767-8dd1-788302b78c37`.
+
+## MCLD 02 (pote na cozinha), V1.0
+- Avatar B, voz F. Texto igual ao briefing. Código: `src/mcld/Mcld02.tsx`; cenas e som: `public/mcld2/`.
+- Trilha do usuário: `sharon_mansur_piano_tales` (entra depois da 1ª frase, sobe quando o gás fecha, quase some no pote, acaba antes do corte). SFX do usuário em `public/sfx_heitor/`; leite, pano, toques e botão são o som das próprias cenas ou de foley.
+- Letreiro próprio (pedido: cada microlead com um visual diferente): Fraunces com glow, sem caixas. Brasa = dor, branco = alívio, azul = gás. Legenda em Outfit com a palavra falada acesa. A MCLD 03 deve ter um terceiro estilo.
