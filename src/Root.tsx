@@ -50,6 +50,7 @@ import {PacoteH137, PacoteH138, PacoteH139, pacoteDuration} from './pacote/Pacot
 import {AD_FPS} from './pacote/SplitAd';
 import {TercaH143, TercaH144, TercaH145, tercaDuration} from './terca/Terca';
 import {VAR_FPS, VarandaH230, VarandaH231, VarandaH232, varandaDuration} from './varanda/Varanda';
+import {MCLD01_FRAMES, MCLD_FPS, Mcld01} from './mcld/Mcld01';
 import {FEIRA_FPS, FeiraH317, FeiraH318, FeiraH319, feiraDuration} from './feira/Feira';
 import {OFI_FPS, OficinaH185, OficinaH186, OficinaH187, oficinaDuration} from './oficina/Oficina';
 import {GelH140, GelH141, GelH142, gelDuration} from './gel/Gel';
@@ -350,6 +351,7 @@ export const Root: React.FC = () => {
 			<Composition id="FEIRA-H317" component={FeiraH317} durationInFrames={feiraDuration('H317')} fps={FEIRA_FPS} width={1080} height={1920} />
 			<Composition id="FEIRA-H318" component={FeiraH318} durationInFrames={feiraDuration('H318')} fps={FEIRA_FPS} width={1080} height={1920} />
 			<Composition id="FEIRA-H319" component={FeiraH319} durationInFrames={feiraDuration('H319')} fps={FEIRA_FPS} width={1080} height={1920} />
+			<Composition id="MCLD-01" component={Mcld01} durationInFrames={MCLD01_FRAMES} fps={MCLD_FPS} width={1080} height={1440} />
 			<Composition id="CERA-H146" component={CeraH146} durationInFrames={ceraDuration('H146')} fps={CERA_FPS} width={1080} height={1920} />
 			<Composition id="CERA-H147" component={CeraH147} durationInFrames={ceraDuration('H147')} fps={CERA_FPS} width={1080} height={1920} />
 			<Composition id="AD11-H206" component={AD11H206} durationInFrames={ad11Duration('H206')} fps={AD11_FPS} width={1080} height={1920} />

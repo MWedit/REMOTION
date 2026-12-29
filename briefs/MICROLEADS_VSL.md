@@ -34,3 +34,9 @@ Pendente de decisão do usuário: avatar, voz, produto (VSL diz Artro100, briefi
 - Aprovar avatar e voz ANTES da edição. Opções enviadas: avatares A e B, vozes A, B e C (`renders/microleads/aprovacao/`).
 - Pronúncia em português do Brasil: revisar antes de gerar. "Vicron Cera" se fala "Céra", com E aberto (usar o dicionário de pronúncia, /ˈsɛɾɐ/).
 - Revisar imagem, prompt e texto antes de cada geração no Higgsfield e no HeyGen.
+
+## MCLD 01 · montagem
+- Avatar B + voz C, fala igual à copy. Comp `MCLD-01` (`src/mcld/`), 1080x1440 (3:4 como a VSL), 30 fps, ~82 s.
+- Texto na tela de cada bloco como no briefing; legenda no estilo da VSL (Montserrat branca com sombra).
+- Som: quintal no gancho, violão nas perguntas, batida seca em "E volta", música some no teste da mão (2 s só com respiração), volta mais firme na virada, some antes do corte.
+- Trilhas e efeitos são provisórios até chegar a pasta do usuário.
