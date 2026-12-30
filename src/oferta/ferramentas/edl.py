@@ -135,6 +135,25 @@ for k,g in enumerate(G):
     a=g[0][1]-.04; b=g[-1][2]+.12; nx=G[k+1][0][1]-.04 if k+1<len(G) else FIM
     if nx-b<.45: b=nx
     leg.append(dict(a=a,b=b,t=tx,**({'x':1} if fo else {})))
+# leitura: a segunda linha do destaque fica pelo menos ~1 s na tela
+_s=sorted(H,key=lambda z:z['a'])
+for i,y in enumerate(_s):
+    y['m']=min(y['m'],y['a']+1.4); falta=1.05-(y['b']-y['m'])
+    if falta<=0: continue
+    puxa=max(0,min(falta,.32,y['m']-y['a']-.27)); y['m']-=puxa; falta-=puxa
+    if falta<=0 or y.get('card'): continue
+    nb=min(y['b']+min(falta,.45),_s[i+1]['a'] if i+1<len(_s) else FIM)
+    for x in leg:
+        if x['b']>y['b'] and x['a']<nb and x['b']-nb<.6: nb=max(y['b'],x['b']-.6)
+    y['b']=nb
+for y in _s:
+    for x in leg:
+        if x['a']<y['b']<x['b'] and x['a']>y['a']+.5 and x['b']-y['b']<.5: y['b']=max(x['a'],min(y['b'],max(x['b']-.5,y['m']+1.0)))
+for y in _s:
+    q=next((c for c in C if c['k']=='cards' and c['a']-.05<=y['a']<c['b']),None) if y.get('card') else None
+    if q: y['b']=min(y['b'],q['b']); y['m']=max(y['a']+.3,min(y['m'],y['b']-.95))
+for y in _s:
+    if y.get('risco'): y['risco']=max(y['m']+.35,min(y['risco'],y['b']-.95))
 # nunca por cima de destaque
 for x in leg:
     for y in H:
@@ -142,7 +161,7 @@ for x in leg:
         elif y['a']<=x['a']<y['b']: x['a']=y['b']
 leg=[x for x in leg if x['b']-x['a']>=.25]
 LG=[dict(f=fr(x['a']),d=fr(x['b'])-fr(x['a']),t=x['t'],**({'x':1} if 'x' in x else {})) for x in leg]
-def lim(v): return {k:(fr(z) if k in('a','m','b','r','s') else z) for k,z in v.items() if k not in('i0','i1')}
+def lim(v): return {k:(fr(z) if k in('a','m','b','r','s','risco') else z) for k,z in v.items() if k not in('i0','i1')}
 for x,y in zip(sorted(H,key=lambda z:z['a']),sorted(H,key=lambda z:z['a'])[1:]):
     if x['b']>y['a']: x['b']=y['a']
 from fontTools.ttLib import TTFont

@@ -61,28 +61,27 @@ export const Jarros: React.FC<Q> = ({q}) => {
 	const f = useCurrentFrame();
 	const T = [q.t1, q.t2, q.t3, q.t4].map((t: number) => seg(q, t) - 3);
 	const m = seg(q, q.tm);
-	const at = T.filter((t) => f >= t).length - 1;
 	const j = cl(f, [m + 2, m + 20], [0, 1], Easing.inOut(Easing.cubic));
-	const pos: [number, number][] = [[290, 610], [790, 610], [290, 1130], [790, 1130]];
-	const H = 430, W = (H * 461) / 909;
+	const mix = (x: number, y: number, k: number) => x + (y - x) * k;
+	const H = 560, W = (H * 461) / 909;
 	return (
 		<Fundo>
 			{JAR.map(([n, a, b], i) => {
-				const e = cl(f, [T[i], T[i] + 8], [0, 1], Easing.out(Easing.back(1.4)));
 				if (f < T[i]) return null;
-				const x = pos[i][0] + (540 - pos[i][0]) * j, y = pos[i][1] + (980 - pos[i][1]) * j;
-				const foco = i === at && j === 0 ? 1.05 : 1;
+				// entra grande no centro e sobe para a fileira quando chega o proximo
+				const g = i < 3 ? cl(f, [T[i + 1] - 3, T[i + 1] + 9], [0, 1], Easing.inOut(Easing.cubic)) : 0;
+				const e = cl(f, [T[i], T[i] + 8], [0.5, 1], Easing.out(Easing.back(1.4)));
+				const x = mix(mix(540, 185 + i * 355, g), 540, j), y = mix(mix(1118, 392, g), 960, j), k = mix(mix(1, 0.46, g), 0.4, j);
+				const cur = b.startsWith('(');
 				return (
-					<React.Fragment key={n}>
-						<div style={{position: 'absolute', left: x - W / 2, top: y - H, width: W, height: H, transform: `scale(${e * foco * (1 - 0.55 * j)}) rotate(${(i % 2 ? 1 : -1) * 14 * j}deg)`, transformOrigin: '50% 100%', opacity: cl(j, [0.72, 1], [1, 0])}}>
-							<div style={{position: 'absolute', left: '-10%', right: '-10%', bottom: -14, height: 34, borderRadius: '50%', background: 'radial-gradient(ellipse, rgba(0,0,0,.42), rgba(0,0,0,0) 70%)'}} />
-							<Img src={staticFile(`oferta/g/${n}.png`)} style={{position: 'absolute', width: '100%', height: '100%'}} />
+					<div key={n} style={{position: 'absolute', left: x - W / 2, top: y - H, width: W, height: H, transform: `scale(${e * k * (g === 0 ? 1 + Math.min(0.04, Math.max(0, f - T[i]) * 0.0007) : 1)})`, transformOrigin: '50% 100%', opacity: Math.min(cl(f, [T[i], T[i] + 4], [0, 1]), cl(j, [0.72, 1], [1, 0]))}}>
+						<div style={{position: 'absolute', left: '-10%', right: '-10%', bottom: -14, height: 40, borderRadius: '50%', background: 'radial-gradient(ellipse, rgba(0,0,0,.42), rgba(0,0,0,0) 70%)'}} />
+						<Img src={staticFile(`oferta/g/${n}.png`)} style={{position: 'absolute', width: '100%', height: '100%'}} />
+						<div style={{position: 'absolute', left: W / 2 - 540, width: 1080, bottom: H + 22, display: 'flex', flexDirection: 'column', alignItems: 'center', opacity: 1 - Math.min(1, j * 2.4)}}>
+							<A s={g > 0 && !cur ? mix(118, 78, g) : 118} cor="#fff" st={15}>{cur || !b ? a : `${a} ${b}`}</A>
+							{cur ? <div style={{marginTop: 12}}><A s={mix(74, 60, g)} cor="#ffd94a" st={11}>{b}</A></div> : null}
 						</div>
-						<div style={{position: 'absolute', left: pos[i][0] - 260, width: 520, top: pos[i][1] - H - (b.startsWith('(') ? 112 : 92), display: 'flex', flexDirection: 'column', alignItems: 'center', ...pop(f, T[i] + 2), ...(j > 0 ? {opacity: 1 - Math.min(1, j * 2.4)} : {})}}>
-							<A s={b.startsWith('(') ? 62 : 58} cor="#fff" st={11}>{b.startsWith('(') || !b ? a : `${a} ${b}`}</A>
-							{b.startsWith('(') ? <div style={{marginTop: 7}}><A s={36} cor="#ffd94a" st={8}>{b}</A></div> : null}
-						</div>
-					</React.Fragment>
+					</div>
 				);
 			})}
 			{j > 0.55 ? (
