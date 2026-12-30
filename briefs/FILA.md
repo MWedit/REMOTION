@@ -13,6 +13,6 @@ Cada demanda = 3 vídeos (3 hooks × 1 CTA). CTA definido pelo usuário:
 11. CERA_OFICINA_H185-H187.md — Vicron Cera, UGC oficina, CTA teste + AMOSTRA GRÁTIS — ENTREGUE (telas da página e do quiz são provisórias)
 12. CERA_VARANDA_H230-H232.md — Vicron Cera, UGC varanda, CTA matéria + PREÇO DE LANÇAMENTO — ENTREGUE (matéria do Efeito Gaveta provisória)
 13. CARTILAX_FEIRA_H317-H319.md — Cartilax, vox pop na feira, CTA matéria + PREÇO DE LANÇAMENTO — ENTREGUE 30/12
-14. **Cartilax bengala** · H269 / H270 / H271 · CTX-AMOSTRA-QUIZ · `BENGALA_H269-H271.md` · em produção
-15. **Cartilax unboxing** · H314 / H315 / H316 · CTX-AMOSTRA-ADV · `UNBOXING_H314-H316.md` · em produção
+14. **Cartilax bengala** · H269 / H270 / H271 · CTX-AMOSTRA-QUIZ · `BENGALA_H269-H271.md` · **ENTREGUE 30/12** (tela do teste é provisória)
+15. **Cartilax unboxing** · H314 / H315 / H316 · CTX-AMOSTRA-ADV · `UNBOXING_H314-H316.md` · **ENTREGUE 30/12**
 - **Bloco de oferta VSL (Cartilax 60 cápsulas)** · `BLOCO_OFERTA_VSL.md` · **ENTREGUE 30/12** · 8min38 · corte na VSL original em 32:49,60 (quadro em que a legenda "Foi então que" aparece) · provisório: página de pagamento e contatos de suporte
