@@ -6,10 +6,12 @@ export const FEIRA_FPS = 30;
 const F = (s: number) => Math.round(s * FEIRA_FPS);
 const clamp = {extrapolateLeft: 'clamp', extrapolateRight: 'clamp'} as const;
 const D = 'feira';
+const MUSIC = 0.07;
 
 type Hook = 'H317' | 'H318' | 'H319';
 type Clip = {src: string; from: number; rate?: number; zoom?: number; origin?: string};
 type Overlay = {at: number; to: number; el: (len: number) => React.ReactNode}; // seconds inside the part
+type Sfx = {src: string; at: number; pk: number; v: number; len?: number}; // `at` is where the peak (pk seconds into the file) lands
 type Part = {
 	seg: string;
 	lead?: number; // room before the voice
@@ -18,7 +20,7 @@ type Part = {
 	origin?: string; // punch-in centre
 	cam?: [number, number][]; // [from second, scale] dry punch-ins
 	over?: Overlay[];
-	sfx?: {src: string; at: number; v: number}[];
+	sfx?: Sfx[];
 };
 
 const at = (seg: string, w: string, n = 0) => {
@@ -123,8 +125,10 @@ const Final: React.FC = () => {
 };
 
 // ---------- cut list ----------
-const pop = (t: number) => ({src: 'pacote/sfx/clack.mp3', at: t, v: 0.28});
-const swish = (t: number) => ({src: 'cera/sfx/swish.mp3', at: t, v: 0.14});
+const pop = (t: number): Sfx => ({src: 'sfx_heitor/scroll.mp3', at: t + 0.04, pk: 0.26, v: 0.17, len: 0.7});
+const hit = (t: number): Sfx => ({src: 'sfx_heitor/impact_bass.mp3', at: t + 0.04, pk: 0.08, v: 0.2, len: 1.2});
+const chime = (t: number): Sfx => ({src: 'sfx_heitor/magic_spells_-_chime_bells__delight_win_ding.mp3', at: t + 0.1, pk: 2.42, v: 0.4, len: 4});
+const swish = (t: number): Sfx => ({src: 'sfx_heitor/whoosh_two.mp3', at: t + 0.12, pk: 0.52, v: 0.42, len: 1.1});
 const clip = (c: Clip) => () => <Take {...c} />;
 const label = (top: number, lines: React.ComponentProps<typeof Label>['lines'], still = false) => () => <Label still={still} top={top} lines={lines} />;
 // hands of H318: half a second each, then a second pass
@@ -166,7 +170,7 @@ const HOOK: Record<Hook, Part> = {
 		tail: 0.2,
 		cam: [[0, 1], [at('h319', 'faz') - 0.06, 1.1], [at('h319', 'E') - 0.06, 1.24]],
 		over: [{at: at('h319', 'E'), to: 99, el: label(1245, [{t: 'E PIORA', size: 120, ...Y}])}],
-		sfx: [pop(at('h319', 'E'))],
+		sfx: [hit(at('h319', 'E')), pop(at('h319', 'E'))],
 	},
 };
 const BODY: Part[] = [
@@ -201,12 +205,12 @@ const BODY: Part[] = [
 			{at: at('s3', 'aí'), to: at('s3', 'poupa'), el: label(1160, [{t: 'POUPAR A MÃO', size: 84, ...White}, {t: 'É O PIOR', size: 96, ...Y}])},
 			{at: at('s3', 'endurece'), to: 99, el: label(1160, [{t: 'ENDURECE', size: 96, ...Y}, {t: 'ANTES DE ENFRAQUECER', size: 66, ...White}])},
 		],
-		sfx: [pop(at('s3', 'aí')), pop(at('s3', 'endurece'))],
+		sfx: [hit(at('s3', 'aí')), pop(at('s3', 'aí')), pop(at('s3', 'endurece'))],
 	},
 	{seg: 's4', origin: '46% 48%', cam: [[0, 1], [at('s4', 'uma') - 0.06, 1.18], [at('s4', 'e', 1) - 0.06, 1.04]], sfx: [swish(-0.1)]},
 	{seg: 's5', cam: [[0, 1.06], [at('s5', 'poupar') - 0.06, 1.18]]},
 	{seg: 's6', tail: 0.02, cam: [[0, 1]]},
-	{seg: 's7', voiceOnly: true, tail: 1, over: [{at: 0, to: 99, el: () => <Final />}], sfx: [swish(-0.1), pop(at('s7', 'preço')), pop(at('s7', 'só'))]},
+	{seg: 's7', voiceOnly: true, tail: 1, over: [{at: 0, to: 99, el: () => <Final />}], sfx: [swish(-0.1), pop(at('s7', 'preço')), chime(at('s7', 'preço')), pop(at('s7', 'só'))]},
 ];
 
 const LEAD = 0.06;
@@ -249,11 +253,15 @@ const PartView: React.FC<{p: Part; lead: number; len: number}> = ({p, lead, len}
 			})}
 			<Captions words={s.words} lead={lead} end={lead + s.len + 0.1} />
 			<Audio src={staticFile(`${D}/t_${s.track}.mp3`)} startFrom={F(from)} volume={(x) => interpolate(x, [0, 1, F(len) - 2, F(len)], [0, 1, 1, 0], clamp)} />
-			{(p.sfx ?? []).map((x, k) => (
-				<Sequence key={`s${k}`} from={Math.max(0, F(x.at + lead))} durationInFrames={F(1.2)}>
-					<Audio src={staticFile(x.src)} volume={x.v} />
-				</Sequence>
-			))}
+			{(p.sfx ?? []).map((x, k) => {
+				const st = F(x.at + lead - x.pk);
+				const n = F(x.len ?? 1.2) + Math.min(0, st);
+				return (
+					<Sequence key={`s${k}`} from={Math.max(0, st)} durationInFrames={n}>
+						<Audio src={staticFile(x.src)} startFrom={Math.max(0, -st)} volume={(q) => x.v * interpolate(q, [n - 6, n], [1, 0], clamp)} />
+					</Sequence>
+				);
+			})}
 		</AbsoluteFill>
 	);
 };
@@ -269,7 +277,7 @@ export const Feira: React.FC<{hook: Hook}> = ({hook}) => {
 				</Sequence>
 			))}
 			<Audio loop src={staticFile(`${D}/sfx/feira.mp3`)} volume={(f) => interpolate(f, [0, 4, total - 12, total], [0, 0.14, 0.14, 0], clamp)} />
-			<Audio loop src={staticFile('cera/sfx/beat.mp3')} volume={(f) => interpolate(f, [0, 8, total - 14, total], [0, 0.05, 0.05, 0], clamp)} />
+			<Audio src={staticFile('trilhas/15_evgeny_bardyuzha_dream_family.mp3')} volume={(f) => interpolate(f, [0, 8, total - 20, total], [0, MUSIC, MUSIC, 0], clamp)} />
 		</AbsoluteFill>
 	);
 };
