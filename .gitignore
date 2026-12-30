@@ -18,3 +18,9 @@ public/mcld3/sfx/mar.mp3
 public/mcld3/sfx/troca.mp3
 public/mcld3/sfx/tique.mp3
 public/mcld3/sfx/relogio.mp3
+
+# bloco de oferta: cenas da VSL, apresentador e audio do usuario (repositorio publico)
+public/oferta/b/
+public/oferta/v/
+public/oferta/*.wav
+public/oferta/*.mp3
