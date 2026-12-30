@@ -46,3 +46,8 @@ Print de notícia do O Globo e página do gov.br (não confirmados como reais), 
 PDF enviado ao usuário (16 partes, quadros do original ao lado do novo); fora do repositório por ter imagens da VSL. Duração estimada 9:51 a 200 palavras/min.
 Receita: pote em fundo claro · destaque vermelho (dor) · destaque verde (preço, ganho) · cartão de cor chapada (desconto, grátis, promoção, agir agora; no máximo 2 trocas de cor por segundo) · preço parado 5 s · Dr. Rogério em cerca de metade do tempo.
 Gravação escolhida pelo usuário: copy igual ao documento.
+
+## CORREÇÃO DO PRODUTO (30/12)
+O usuário corrigiu: o produto é a CAIXA Vi.te Cartilax Articular de 10 cápsulas, a mesma da amostra (`public/agulha/box.png`, sem o selo FDA e a bandeira). O pote de 60 (`public/oferta/pote_original.png`) não vale mais.
+Caixa: magnésio 65 mg, cobre 135 mcg, colágeno tipo II 40 mg. Não lista Ukon nem glucosamina, e a copy do documento cita os dois.
+A copy também fala pote, 60 cápsulas, 2 por dia, 1 mês por pote e kits de 30/90/150 dias: não fecha com 10 cápsulas. Gravação em espera até definir o conteúdo de cada kit e a dose por dia.
