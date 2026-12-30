@@ -8,7 +8,7 @@ type Hook = 'H314' | 'H315' | 'H316';
 const at = finder(SEG);
 
 // scenes that already have a moving version; the others hold on the still
-const LIVE: string[] = [];
+const LIVE: string[] = ['abrindo', 'abre', 'fecha', 'capsula', 'armario'];
 const shot = (src: string, still: string, o: {from?: number; rate?: number; z0?: number; z1?: number; dur?: number; origin?: string} = {}) => () =>
 	LIVE.includes(src) ? <Take dir={D} src={src} from={o.from ?? 0.2} rate={o.rate} zoom={o.z0 ?? 1} origin={o.origin} /> : <Still dir={D} src={still} z0={o.z0} z1={o.z1} dur={o.dur} origin={o.origin} />;
 
@@ -36,7 +36,7 @@ const HOOK: Record<Hook, Part> = {
 		tail: 0.25,
 		origin: '46% 30%',
 		cam: [[0, 1.1]],
-		over: [{at: 0, to: at('h315', 'de') - 0.03, el: shot('abrindo', 'abrindo', {dur: 3, z1: 1.16, origin: '50% 45%'})}],
+		over: [{at: 0, to: at('h315', 'de') - 0.03, el: shot('abrindo', 'abrindo', {from: 2.1, dur: 3, z1: 1.16, origin: '50% 45%'})}],
 		sfx: [swish(at('h315', 'de') - 0.15)],
 	},
 	H316: {
@@ -45,7 +45,7 @@ const HOOK: Record<Hook, Part> = {
 		tail: 0.25,
 		voiceOnly: true,
 		over: [
-			{at: 0, to: 99, el: shot('abre', 'palma', {dur: 4.4, z1: 1.18, origin: '52% 50%'})},
+			{at: 0, to: 99, el: shot('abre', 'palma', {from: 0.35, dur: 4.4, z1: 1.18, origin: '52% 50%'})},
 			{at: 0, to: 99, el: label(130, [{t: 'AMOSTRA PRO JOELHO', size: 70, ...Y}, {t: 'QUE ESTALA', size: 104, ...K}], true)},
 		],
 		sfx: [pop(at('h316', 'dez'))],
@@ -57,7 +57,7 @@ const BODY: Part[] = [
 		seg: 's1',
 		origin: '46% 30%',
 		cam: [[0, 1.04]],
-		over: [{at: at('s1', 'A') - 0.05, to: 99, el: shot('fecha', 'palma', {from: 0.5, dur: 2.2, z0: 1.02, z1: 1.12, origin: '50% 55%'})}],
+		over: [{at: at('s1', 'A') - 0.05, to: 99, el: shot('fecha', 'palma', {from: 1, dur: 2.2, z0: 1.02, z1: 1.12, origin: '50% 55%'})}],
 		sfx: [swish(-0.1), swish(at('s1', 'A') - 0.15)],
 	},
 	{

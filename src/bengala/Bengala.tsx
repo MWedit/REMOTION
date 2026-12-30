@@ -8,7 +8,7 @@ type Hook = 'H269' | 'H270' | 'H271';
 const at = finder(SEG);
 
 // scenes that already have a moving version; the others hold on the still
-const LIVE: string[] = [];
+const LIVE: string[] = ['maos', 'parede', 'retrato', 'ladeira'];
 const shot = (src: string, o: {from?: number; rate?: number; z0?: number; z1?: number; dur?: number; origin?: string} = {}) => () =>
 	LIVE.includes(src) ? <Take dir={D} src={src} from={o.from ?? 0.2} rate={o.rate} zoom={o.z0 ?? 1} origin={o.origin} /> : <Still dir={D} src={src} z0={o.z0} z1={o.z1} dur={o.dur} origin={o.origin} />;
 
