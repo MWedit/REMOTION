@@ -51,3 +51,6 @@ Gravação escolhida pelo usuário: copy igual ao documento.
 O usuário corrigiu: o produto é a CAIXA Vi.te Cartilax Articular de 10 cápsulas, a mesma da amostra (`public/agulha/box.png`, sem o selo FDA e a bandeira). O pote de 60 (`public/oferta/pote_original.png`) não vale mais.
 Caixa: magnésio 65 mg, cobre 135 mcg, colágeno tipo II 40 mg. Não lista Ukon nem glucosamina, e a copy do documento cita os dois.
 A copy também fala pote, 60 cápsulas, 2 por dia, 1 mês por pote e kits de 30/90/150 dias: não fecha com 10 cápsulas. Gravação em espera até definir o conteúdo de cada kit e a dose por dia.
+
+## PRODUTO CONFIRMADO (30/12, vale sobre a correção acima)
+É o POTE Cartilax Colágeno Tipo 2 de 60 cápsulas (`public/oferta/pote_original.png`). Dose, duração e kits do documento voltam a valer. Segue aberto: o rótulo só mostra colágeno tipo II e magnésio; Ukon e glucosamina dependem da tabela do verso (partes 2, 4 e 5).
