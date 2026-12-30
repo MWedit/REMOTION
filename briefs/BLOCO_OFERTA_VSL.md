@@ -41,3 +41,8 @@ Print de notícia do O Globo e página do gov.br (não confirmados como reais), 
 3. Economia "quase trezentos/seiscentos" só fecha com 1 pote a cerca de R$ 197 à vista.
 4. Frases de promessa de saúde e contra médico/fisioterapia; fonte dos 91%; lote, matéria-prima do Japão e tentativa de derrubar o site.
 5. WhatsApp e e-mail do suporte, print da página de pagamento, 2 bônus novos.
+
+## Plano detalhado (30/12)
+PDF enviado ao usuário (16 partes, quadros do original ao lado do novo); fora do repositório por ter imagens da VSL. Duração estimada 9:51 a 200 palavras/min.
+Receita: pote em fundo claro · destaque vermelho (dor) · destaque verde (preço, ganho) · cartão de cor chapada (desconto, grátis, promoção, agir agora; no máximo 2 trocas de cor por segundo) · preço parado 5 s · Dr. Rogério em cerca de metade do tempo.
+Gravação escolhida pelo usuário: copy igual ao documento.
