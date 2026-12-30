@@ -1,5 +1,5 @@
 import React from 'react';
-import {AbsoluteFill, Audio, continueRender, delayRender, Easing, interpolate, OffthreadVideo, random, Sequence, staticFile, useCurrentFrame} from 'remotion';
+import {AbsoluteFill, Audio, continueRender, delayRender, Easing, Freeze, interpolate, OffthreadVideo, random, Sequence, staticFile, useCurrentFrame} from 'remotion';
 import edl from './edl.json';
 import {Botao, Cal, Cards, Estoque, Final, Fone, Garantia, Jarros, Kit, Kits3, Livro, Par, Pilha, Pote, Rastreio, Split, Suporte, Tempo, Conta} from './Pecas';
 import {A, CG, Seta} from './base';
@@ -295,6 +295,48 @@ export const Oferta: React.FC<{som?: boolean}> = ({som = true}) => {
 					<Destaque h={x} />
 				</Sequence>
 			))}
+			{som ? <Audio src={staticFile('oferta/mix.wav')} /> : null}
+		</AbsoluteFill>
+	);
+};
+
+// Emenda com a VSL: o corte cai em 32:49,60, antes da legenda antiga aparecer.
+// Estes 4 quadros terminam o chicote que começou na última cena da VSL.
+export const ENT = 4;
+const PI = [1.5, 1.15, 0.8, 0.42, 0.18, 0.06];
+const Chegada: React.FC = () => {
+	const f = useCurrentFrame();
+	const q = CENAS[0];
+	const p = PI[f] ?? 0;
+	return (
+		<AbsoluteFill style={{background: '#000', overflow: 'hidden'}}>
+			{p ? (
+				<svg width="0" height="0" style={{position: 'absolute'}}>
+					<filter id="chegada" x="-10%" y="-10%" width="120%" height="120%">
+						<feGaussianBlur stdDeviation={`${(64 * p).toFixed(1)} 0`} edgeMode="duplicate" />
+					</filter>
+				</svg>
+			) : null}
+			<AbsoluteFill style={{transform: `translateX(${13 * p}%) scale(${1 + 0.32 * p})`, filter: p ? `url(#chegada) brightness(${1 + 0.95 * p})` : undefined}}>
+				<Freeze frame={0} active={f < ENT}>
+					<Sequence from={f < ENT ? 0 : ENT} layout="none">
+						<Miolo q={q} />
+					</Sequence>
+				</Freeze>
+			</AbsoluteFill>
+			<Legenda l={LEG[0]} y={CG.leg} />
+		</AbsoluteFill>
+	);
+};
+
+export const OfertaVSL: React.FC<{som?: boolean}> = ({som = true}) => {
+	const f = useCurrentFrame();
+	return (
+		<AbsoluteFill>
+			<Sequence from={ENT} layout="none">
+				<Oferta som={false} />
+			</Sequence>
+			{f < ENT + 6 ? <Chegada /> : null}
 			{som ? <Audio src={staticFile('oferta/mix.wav')} /> : null}
 		</AbsoluteFill>
 	);

@@ -53,7 +53,7 @@ import {VAR_FPS, VarandaH230, VarandaH231, VarandaH232, varandaDuration} from '.
 import {MCLD01_FRAMES, MCLD_FPS, Mcld01} from './mcld/Mcld01';
 import {MCLD02_FRAMES, Mcld02} from './mcld/Mcld02';
 import {MCLD03_FRAMES, Mcld03} from './mcld/Mcld03';
-import {Oferta, FIM as OFERTA_FIM} from './oferta/Oferta';
+import {ENT as OFERTA_ENT, FIM as OFERTA_FIM, OfertaVSL} from './oferta/Oferta';
 import {BengalaH269, BengalaH270, BengalaH271, bengalaDuration} from './bengala/Bengala';
 import {UnboxH314, UnboxH315, UnboxH316, unboxDuration} from './unbox/Unbox';
 import {FEIRA_FPS, FeiraH317, FeiraH318, FeiraH319, feiraDuration} from './feira/Feira';
@@ -356,7 +356,7 @@ export const Root: React.FC = () => {
 			<Composition id="FEIRA-H317" component={FeiraH317} durationInFrames={feiraDuration('H317')} fps={FEIRA_FPS} width={1080} height={1920} />
 			<Composition id="FEIRA-H318" component={FeiraH318} durationInFrames={feiraDuration('H318')} fps={FEIRA_FPS} width={1080} height={1920} />
 			<Composition id="FEIRA-H319" component={FeiraH319} durationInFrames={feiraDuration('H319')} fps={FEIRA_FPS} width={1080} height={1920} />
-			<Composition id="OFERTA-CARTILAX" component={Oferta} durationInFrames={OFERTA_FIM} fps={30} width={1080} height={1440} defaultProps={{som: true}} />
+			<Composition id="OFERTA-CARTILAX" component={OfertaVSL} durationInFrames={OFERTA_ENT + OFERTA_FIM} fps={30} width={1080} height={1440} defaultProps={{som: true}} />
 			<Composition id="BENGALA-H269" component={BengalaH269} durationInFrames={bengalaDuration('H269')} fps={30} width={1080} height={1920} />
 			<Composition id="BENGALA-H270" component={BengalaH270} durationInFrames={bengalaDuration('H270')} fps={30} width={1080} height={1920} />
 			<Composition id="BENGALA-H271" component={BengalaH271} durationInFrames={bengalaDuration('H271')} fps={30} width={1080} height={1920} />
