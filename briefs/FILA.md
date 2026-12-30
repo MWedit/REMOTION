@@ -15,3 +15,4 @@ Cada demanda = 3 vídeos (3 hooks × 1 CTA). CTA definido pelo usuário:
 13. CARTILAX_FEIRA_H317-H319.md — Cartilax, vox pop na feira, CTA matéria + PREÇO DE LANÇAMENTO — ENTREGUE 30/12
 14. **Cartilax bengala** · H269 / H270 / H271 · CTX-AMOSTRA-QUIZ · `BENGALA_H269-H271.md` · em produção
 15. **Cartilax unboxing** · H314 / H315 / H316 · CTX-AMOSTRA-ADV · `UNBOXING_H314-H316.md` · em produção
+- **Bloco de oferta VSL** · `BLOCO_OFERTA_VSL.md` · aguardando fórmula, direito de voz e imagem
