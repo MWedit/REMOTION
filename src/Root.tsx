@@ -53,6 +53,8 @@ import {VAR_FPS, VarandaH230, VarandaH231, VarandaH232, varandaDuration} from '.
 import {MCLD01_FRAMES, MCLD_FPS, Mcld01} from './mcld/Mcld01';
 import {MCLD02_FRAMES, Mcld02} from './mcld/Mcld02';
 import {MCLD03_FRAMES, Mcld03} from './mcld/Mcld03';
+import {BengalaH269, BengalaH270, BengalaH271, bengalaDuration} from './bengala/Bengala';
+import {UnboxH314, UnboxH315, UnboxH316, unboxDuration} from './unbox/Unbox';
 import {FEIRA_FPS, FeiraH317, FeiraH318, FeiraH319, feiraDuration} from './feira/Feira';
 import {OFI_FPS, OficinaH185, OficinaH186, OficinaH187, oficinaDuration} from './oficina/Oficina';
 import {GelH140, GelH141, GelH142, gelDuration} from './gel/Gel';
@@ -353,6 +355,12 @@ export const Root: React.FC = () => {
 			<Composition id="FEIRA-H317" component={FeiraH317} durationInFrames={feiraDuration('H317')} fps={FEIRA_FPS} width={1080} height={1920} />
 			<Composition id="FEIRA-H318" component={FeiraH318} durationInFrames={feiraDuration('H318')} fps={FEIRA_FPS} width={1080} height={1920} />
 			<Composition id="FEIRA-H319" component={FeiraH319} durationInFrames={feiraDuration('H319')} fps={FEIRA_FPS} width={1080} height={1920} />
+			<Composition id="BENGALA-H269" component={BengalaH269} durationInFrames={bengalaDuration('H269')} fps={30} width={1080} height={1920} />
+			<Composition id="BENGALA-H270" component={BengalaH270} durationInFrames={bengalaDuration('H270')} fps={30} width={1080} height={1920} />
+			<Composition id="BENGALA-H271" component={BengalaH271} durationInFrames={bengalaDuration('H271')} fps={30} width={1080} height={1920} />
+			<Composition id="UNBOX-H314" component={UnboxH314} durationInFrames={unboxDuration('H314')} fps={30} width={1080} height={1920} />
+			<Composition id="UNBOX-H315" component={UnboxH315} durationInFrames={unboxDuration('H315')} fps={30} width={1080} height={1920} />
+			<Composition id="UNBOX-H316" component={UnboxH316} durationInFrames={unboxDuration('H316')} fps={30} width={1080} height={1920} />
 			<Composition id="MCLD-01" component={Mcld01} durationInFrames={MCLD01_FRAMES} fps={MCLD_FPS} width={1080} height={1440} />
 			<Composition id="MCLD-02" component={Mcld02} durationInFrames={MCLD02_FRAMES} fps={MCLD_FPS} width={1080} height={1440} />
 			<Composition id="MCLD-03" component={Mcld03} durationInFrames={MCLD03_FRAMES} fps={MCLD_FPS} width={1080} height={1440} />
